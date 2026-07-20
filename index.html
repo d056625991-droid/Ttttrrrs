@@ -1,0 +1,4020 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+  <meta name="description" content="Lumez Heartforge — Transform love into light. A professional client intake engine for personalized birthday exhibitions.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Lumez — The Heartforge Pro v9.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- PDF Generation Library via CDN (jsPDF direct, exposes window.jspdf.jsPDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Uploadcare File Uploader (inline mode) — see UPLOADCARE_PUBLIC_KEY placeholder in the app script -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uploadcare/file-uploader@1/web/uc-file-uploader-regular.min.css" />
+  <script type="module">
+    import * as UC from 'https://cdn.jsdelivr.net/npm/@uploadcare/file-uploader@1/web/file-uploader.min.js';
+    UC.defineComponents(UC);
+  </script>
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════════
+       THE HEARTFORGE v9 — Single File Static Edition
+       Lumez — We Turn Love Into Light
+       Professional-grade client intake engine. Single HTML file. Zero dependencies.
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    /* ── Design Tokens ── */
+    :root {
+      /* Base */
+      --bg: #080808;
+      --bg-elevated: rgba(255,255,255,0.028);
+      --bg-card: rgba(255,255,255,0.032);
+      --bg-glass: rgba(255,255,255,0.045);
+      --bg-glass-strong: rgba(255,255,255,0.07);
+      /* Text */
+      --text: #f0ebe5;
+      --text-muted: rgba(240,235,229,0.78);
+      --text-faint: rgba(240,235,229,0.48);
+      --text-dim: rgba(240,235,229,0.22);
+      /* Gold — warmer, more luminous */
+      --gold: #d4b07a;
+      --gold-light: #f0dcc0;
+      --gold-bright: #f5e8d0;
+      --gold-dim: rgba(212,176,122,0.12);
+      --gold-glow: rgba(212,176,122,0.22);
+      --gold-glow-strong: rgba(212,176,122,0.45);
+      /* Semantic */
+      --success: #7fb069;
+      --success-dim: rgba(127,176,105,0.15);
+      --error: #e07070;
+      --error-dim: rgba(224,112,112,0.12);
+      --warning: #e0b860;
+      --warning-bg: rgba(224,184,96,0.15);
+      /* Confirm Button */
+      --confirm-btn-bg: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      --confirm-btn-text: white;
+      --confirm-btn-shadow: 0 12px 24px rgba(79, 70, 229, 0.3);
+      --confirm-btn-hover-transform: translateY(-2px);
+      --confirm-btn-active-transform: translateY(0) scale(0.98);
+
+      /* Borders */
+      --border: rgba(212,176,122,0.1);
+      --border-hover: rgba(212,176,122,0.32);
+      --input-border: rgba(212,176,122,0.22);
+      /* Typography */
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      /* Shadows */
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.35);
+      --shadow-md: 0 12px 40px rgba(0,0,0,0.45);
+      --shadow-lg: 0 30px 90px rgba(0,0,0,0.6);
+      --shadow-gold: 0 0 50px rgba(212,176,122,0.1);
+      --shadow-glass: 0 12px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+      /* Radius */
+      --radius-xs: 4px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --duration-instant: 120ms;
+      --duration-fast: 250ms;
+      --duration-base: 450ms;
+      --duration-slow: 800ms;
+      --duration-page: 600ms;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.65;
+      font-weight: 300;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ── Selection ── */
+    ::selection {
+      background: rgba(212,176,122,0.35);
+      color: var(--text);
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    /* ── Vignette overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, transparent 0%, transparent 50%, rgba(0,0,0,0.4) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Film grain overlay ── */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.022;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       KEYFRAME ANIMATIONS
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+        filter: blur(10px) brightness(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0) brightness(1);
+      }
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.985);
+        filter: blur(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes pageExit {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.98);
+        filter: blur(7px);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.7;
+        transform: scale(0.97);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCREEN SYSTEM
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #app {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 720px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: pageEnter var(--duration-page) var(--ease-out-expo) forwards;
+      opacity: 0;
+    }
+
+    .screen.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .screen.exiting {
+      display: flex;
+      animation: pageExit var(--duration-fast) var(--ease-smooth) forwards;
+      pointer-events: none;
+      position: absolute;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       FORM ELEMENTS
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    input, textarea, select {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      transition: all var(--duration-fast) var(--ease-smooth);
+      width: 100%;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      background: rgba(255,255,255,0.06);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,176,122,0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      font-family: var(--font-body);
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .helper-text {
+      font-size: 0.75rem;
+      color: var(--text-faint);
+      margin-top: 0.5rem;
+      font-weight: 300;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       BUTTONS
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    button {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-smooth);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      color: white;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: var(--radius-lg);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255,255,255,0.05);
+      border-color: var(--border-hover);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       LAYOUT COMPONENTS
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    .screen-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      width: 100%;
+    }
+
+    .screen-header h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .screen-header p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .button-group button {
+      flex: 1;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       PROGRESS INDICATOR
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    .progress-container {
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 2px;
+      background: rgba(212,176,122,0.1);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5 0%, #3b82f6 100%);
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      text-align: right;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       COLLAPSIBLE SECTIONS
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    .collapsible {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      background: var(--bg-card);
+      transition: all var(--duration-fast) var(--ease-smooth);
+    }
+
+    .collapsible.open {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .collapsible-header {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body);
+    }
+
+    .collapsible-header:hover {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .collapsible-icon {
+      font-size: 0.75rem;
+      transition: transform var(--duration-fast) var(--ease-smooth);
+      color: var(--gold);
+    }
+
+    .collapsible.open .collapsible-icon {
+      transform: rotate(180deg);
+    }
+
+    .collapsible-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--duration-base) var(--ease-out-expo);
+      border-top: 1px solid var(--border);
+    }
+
+    .collapsible.open .collapsible-content {
+      max-height: 2000px;
+    }
+
+    .collapsible-body {
+      padding: 1.5rem;
+    }
+
+    .review-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .review-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .review-value {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .btn-edit {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      margin-top: 1rem;
+      width: auto;
+      align-self: flex-start;
+      cursor: pointer;
+      transition: all var(--duration-fast);
+    }
+
+    .btn-edit:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border-color: var(--gold);
+    }
+
+    .btn-edit-inline {
+      margin-top: 0.6rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       COLOR PICKER
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .color-button {
+      aspect-ratio: 1;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--duration-fast);
+    }
+
+    .color-button:hover {
+      border-color: var(--border-hover);
+    }
+
+    .color-button.selected {
+      border-color: var(--text);
+      transform: scale(1.05);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       MEDIA UPLOADER (Uploadcare, themed to match Lumez)
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    .uploader-frame {
+      background: linear-gradient(180deg, rgba(212,176,122,0.035), rgba(0,0,0,0.35));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+
+    .uploader-section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    .uploader-section-label .req-pill {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--gold-dim);
+      color: var(--gold);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .upload-count {
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      margin-top: 0.9rem;
+      text-align: center;
+    }
+
+    /* Themed to sit inside the Lumez editorial palette rather than
+       looking like a bolted-on third-party widget. */
+    uc-file-uploader-regular {
+      --uc-primary-oklch-dark: 82% 0.06 75;
+      --uc-primary-oklch-light: 82% 0.06 75;
+      --uc-background-oklch-dark: 0% 0 0;
+      --uc-background-oklch-light: 0% 0 0;
+      --uc-foreground-oklch-dark: 92% 0.015 75;
+      --uc-foreground-oklch-light: 92% 0.015 75;
+      --uc-border-radius: var(--radius-md);
+      --uc-font: var(--font-body);
+    }
+
+    /* ── Live Upload Progress ── */
+    .upload-progress-banner {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-glow);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.1rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+    }
+
+    .upload-progress-banner.active {
+      display: flex;
+    }
+
+    .upload-progress-banner .spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-dim);
+      border-top-color: var(--gold);
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .upload-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+
+    .upload-status-chip {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .upload-status-chip.filled {
+      color: var(--gold-light);
+      border-color: var(--gold-glow);
+      background: var(--gold-dim);
+    }
+
+    .remaining-note {
+      font-size: 0.8rem;
+      color: var(--text-faint);
+      margin-top: 0.6rem;
+      letter-spacing: 0.01em;
+    }
+
+    .remaining-note.limit-notice {
+      color: var(--gold-light);
+    }
+
+    /* ── Media Gallery ── */
+    .media-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.1rem;
+    }
+
+    .media-gallery:empty {
+      display: none;
+    }
+
+    .media-card {
+      position: relative;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: all var(--duration-fast) var(--ease-smooth);
+      animation: cardIn var(--duration-base) var(--ease-out-expo);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: scale(0.92) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .media-card:hover {
+      border-color: var(--gold-glow);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .media-card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    .media-card-thumb img,
+    .media-card-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-card-thumb .video-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0,0,0,0.65);
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--radius-xs);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .media-card-check {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--success);
+      color: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .media-card-body {
+      padding: 0.55rem 0.6rem 0.65rem;
+    }
+
+    .media-card-name {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 0.4rem;
+    }
+
+    .media-card-actions {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .media-card-actions button {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text-faint);
+      font-size: 0.65rem;
+      padding: 0.3rem 0;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      transition: all var(--duration-fast);
+    }
+
+    .media-card-actions button:hover {
+      color: var(--gold-light);
+      border-color: var(--gold-glow);
+      background: var(--gold-dim);
+    }
+
+    .media-card-actions button.danger:hover {
+      color: var(--error);
+      border-color: var(--error-dim);
+      background: var(--error-dim);
+    }
+
+    /* ── PDF Card ── */
+    .pdf-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--gold-glow);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      margin-top: 1rem;
+      animation: cardIn var(--duration-base) var(--ease-out-expo);
+    }
+
+    .pdf-card-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .pdf-card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pdf-card-name {
+      font-size: 0.85rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pdf-card-status {
+      font-size: 0.72rem;
+      color: var(--success);
+      margin-top: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pdf-card-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .pdf-card-actions button {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text-faint);
+      font-size: 0.68rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      transition: all var(--duration-fast);
+      white-space: nowrap;
+    }
+
+    .pdf-card-actions button:hover {
+      color: var(--gold-light);
+      border-color: var(--gold-glow);
+      background: var(--gold-dim);
+    }
+
+    .pdf-card-actions button.danger:hover {
+      color: var(--error);
+      border-color: var(--error-dim);
+      background: var(--error-dim);
+    }
+
+    .pdf-required-note {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--warning);
+      background: var(--warning-bg);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      margin-top: 1rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       ALMOST THERE — Editorial Preparation & Upload Flow
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    .eyebrow {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-block {
+      margin-bottom: 4rem;
+    }
+
+    .section-block-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-block-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-block-header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 46ch;
+    }
+
+    /* ── Icon token ── */
+    .icon-line {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    /* ── Stage Stepper ── */
+    .stage-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 3.5rem;
+      padding: 0.5rem 0;
+    }
+
+    .stage-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text-faint);
+    }
+
+    .stage-step-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-faint);
+      transition: all var(--duration-fast) var(--ease-smooth);
+    }
+
+    .stage-step.is-active .stage-step-icon {
+      background: var(--gold-dim);
+      border-color: var(--gold-glow);
+      color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(212,176,122,0.06);
+    }
+
+    .stage-step.is-active .stage-step-label {
+      color: var(--gold-light);
+    }
+
+    .stage-step-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+    }
+
+    .stage-connector {
+      width: clamp(28px, 8vw, 64px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), var(--gold-glow), var(--border));
+      margin: 0 0.5rem 1.7rem;
+    }
+
+    /* ── Preparation Guide ── */
+    .prep-guide {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .prep-block {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .prep-block-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prep-block-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .prep-block-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .prep-block-body > p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.1rem;
+    }
+
+    .prep-note {
+      font-size: 0.8rem;
+      color: var(--text-faint);
+      font-style: italic;
+      line-height: 1.65;
+      margin-top: 1.1rem;
+      margin-bottom: 0 !important;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag-chip {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Upload / Download row ── */
+    .upload-download-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 1.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.75rem;
+    }
+
+    .upload-download-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .upload-download-copy p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 40ch;
+    }
+
+    .pdf-download-success {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--success);
+      letter-spacing: 0.02em;
+      width: 100%;
+    }
+
+    .pdf-download-success.visible {
+      display: flex;
+    }
+
+    #pdf-step-one.completed {
+      border-color: var(--gold-glow);
+    }
+
+    .uploader-frame.step-locked {
+      opacity: 0.4;
+      pointer-events: none;
+      transition: opacity var(--duration-base) var(--ease-smooth);
+    }
+
+    .btn-primary .icon-line {
+      display: inline-block;
+      vertical-align: -3px;
+      margin-right: 0.5rem;
+      width: 16px;
+      height: 16px;
+    }
+
+    .uploader-section-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .uploader-frame {
+      padding: 1.75rem;
+    }
+
+    .uploader-frame p.uploader-help {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+      line-height: 1.65;
+    }
+
+    .gallery-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .gallery-label .icon-line {
+      width: 13px;
+      height: 13px;
+    }
+
+    .privacy-note {
+      font-size: 0.8rem;
+      color: var(--text-faint);
+      line-height: 1.7;
+      margin-top: 1.5rem;
+    }
+
+    /* ── Stage nav reminder text ── */
+    .stage-reminder {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* No longer needed: uc-file-uploader-regular's own `headless` attribute
+       natively hides its default button — nothing to clip with CSS. */
+
+    .choose-media-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-choose {
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      color: white;
+      padding: 0.95rem 2.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-lg);
+    }
+
+    .btn-choose:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-choose:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-choose .icon-line {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ── Stage 5: Confirm & Submit action cards ── */
+    .action-card {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1.1rem;
+      width: 100%;
+      text-align: left;
+      white-space: normal;
+      padding: 1.5rem 1.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-smooth);
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+
+    .action-card-body h3,
+    .action-card-body p {
+      white-space: normal;
+    }
+
+    .action-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-glass);
+      transform: translateY(-1px);
+    }
+
+    .action-card-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .action-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .action-card-body p {
+      font-size: 0.8rem;
+      color: var(--text-faint);
+      line-height: 1.5;
+    }
+
+    .action-card-arrow {
+      flex-shrink: 0;
+      color: var(--text-faint);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ── Floating "Return to Confirmation" button ── */
+    .floating-return-btn {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 500;
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      color: white;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      white-space: nowrap;
+    }
+
+    .floating-return-btn.visible {
+      display: inline-flex;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       ALERT & WARNING
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    .alert {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+      border-left: 4px solid;
+    }
+
+    .alert-warning {
+      background: var(--warning-bg);
+      border-left-color: var(--warning);
+      color: var(--text);
+    }
+
+    .alert-warning strong {
+      color: var(--warning);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       DIALOG / MODAL
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn var(--duration-fast);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      animation: modalEnter var(--duration-base) var(--ease-out-expo);
+      box-shadow: var(--shadow-lg);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalEnter {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(25px);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .modal h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .modal p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .modal-buttons button {
+      flex: 1;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SPECIAL SCREENS
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(212,176,122,0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .transition-screen {
+      text-align: center;
+      space: 2rem;
+    }
+
+    .transition-screen .emoji {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .final-appreciation {
+      text-align: center;
+      space: 2rem;
+    }
+
+    .final-appreciation h1 {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1.3;
+      margin-bottom: 2rem;
+    }
+
+    .final-appreciation p {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .journey-id {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-top: 2rem;
+      font-family: monospace;
+      font-size: 0.875rem;
+      color: var(--text-faint);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    @media (max-width: 640px) {
+      #app {
+        padding: 1.5rem 1rem;
+      }
+
+      .screen-header h1 {
+        font-size: 1.75rem;
+      }
+
+      .final-appreciation h1 {
+        font-size: 2rem;
+      }
+
+      .color-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Admin Setup Screen -->
+    <div id="screen-admin-setup" class="screen active">
+      <div class="screen-header">
+        <h1>Lumez Heartforge</h1>
+        <p>Transform love into light</p>
+      </div>
+      <div style="width: 100%; max-width: 400px;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: 400;">Admin Setup</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-weight: 300;">
+          Enter your email to create a unique journey link for your client.
+        </p>
+        <div class="form-group">
+          <label for="admin-email">Your Email</label>
+          <input type="email" id="admin-email" placeholder="your@email.com">
+          <p class="helper-text">Access is restricted to the authorized Lumez admin account.</p>
+        </div>
+        <button class="btn-primary" onclick="app.activateJourney()">Activate Journey</button>
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+          <p style="font-size: 0.75rem; color: var(--text-faint); text-align: center;">
+            Once activated, this link becomes permanent and cannot be restarted. The admin section will be locked for this journey.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Welcome Back Screen -->
+    <div id="screen-welcome" class="screen">
+      <div class="screen-header" style="text-align: center;">
+        <h1 id="welcome-greeting">Welcome Back</h1>
+        <p id="welcome-message">Let's continue creating something beautiful.</p>
+      </div>
+      <div style="width: 100%; max-width: 400px;">
+        <button class="btn-primary" onclick="app.continueJourney()">Continue Journey</button>
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+          <p style="font-size: 0.75rem; color: var(--text-faint); text-align: center;">
+            Your progress has been saved. Pick up exactly where you left off.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premium Welcome Entrance (shown once, right after activation) -->
+    <div id="screen-entrance" class="screen">
+      <div class="transition-screen" style="text-align: center; max-width: 560px;">
+        <div class="emoji">✨</div>
+        <h1 style="font-family: var(--font-display); font-size: 2.25rem; font-weight: 300; margin-bottom: 1.25rem;">Welcome to Lumez</h1>
+        <p style="color: var(--text-muted); font-weight: 300; line-height: 1.75; margin-bottom: 2.5rem;">Every Lumez exhibition is handcrafted, one story at a time. You're about to begin creating something truly unforgettable for someone you care about — and we're honored to help you bring it to life.</p>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 2.5rem; text-align: left;">
+          <p style="font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; font-weight: 600;">Your Privacy Matters</p>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7;">Every photo, video, story, and detail you share is handled with care and used exclusively to create your personalized Lumez Birthday Exhibition. Your content remains private and is never shared or used beyond your exhibition.</p>
+        </div>
+        <button class="btn-primary" onclick="app.beginJourney()" style="max-width: 400px; margin: 0 auto;">Begin</button>
+      </div>
+    </div>
+
+    <!-- Your Names Screen -->
+    <div id="screen-client-name" class="screen">
+      <div class="screen-header">
+        <h1>Your Names</h1>
+        <p>Let's start by getting to know you and the person you're celebrating.</p>
+      </div>
+      <div style="width: 100%; max-width: 400px;">
+        <div class="form-group">
+          <label for="client-name">Your Name</label>
+          <input type="text" id="client-name" placeholder="Your name..." required oninput="app.updateField('clientName', this.value)">
+          <p class="helper-text">How should we address you?</p>
+        </div>
+        <div class="form-group">
+          <label for="birthday-name">Their Name</label>
+          <input type="text" id="birthday-name" placeholder="Birthday person's name..." required oninput="app.updateField('birthdayPersonName', this.value)">
+          <p class="helper-text">Who are we celebrating?</p>
+        </div>
+        <button class="btn-primary" onclick="app.goToScreen('screen-story')">Continue</button>
+      </div>
+    </div>
+
+    <!-- Your Story Screen -->
+    <div id="screen-story" class="screen">
+      <div class="screen-header">
+        <h1>Your Story</h1>
+        <p id="story-subtitle">Tell us about your relationship.</p>
+      </div>
+      <div style="width: 100%; max-width: 500px;">
+        <div class="form-group">
+          <label for="relationship-story">Your Relationship Story</label>
+          <textarea id="relationship-story" placeholder="Share the story of your relationship. How did you meet? What makes your bond special?..." oninput="app.updateField('relationshipStory', this.value)"></textarea>
+          <p class="helper-text">Describe the scene, the feelings, and why this relationship matters to you. Don't worry about being perfect—authenticity is what makes this beautiful.</p>
+        </div>
+        <button class="btn-primary" onclick="app.goToScreen('screen-email')">Continue</button>
+      </div>
+    </div>
+
+    <!-- Your Email Screen -->
+    <div id="screen-email" class="screen">
+      <div class="screen-header">
+        <h1>Your Email</h1>
+        <p>We'll use this to send you updates and your final exhibition.</p>
+      </div>
+      <div style="width: 100%; max-width: 400px;">
+        <div class="form-group">
+          <label for="client-email">Email Address</label>
+          <input type="email" id="client-email" placeholder="your@email.com" oninput="app.updateField('clientEmail', this.value)">
+          <p class="helper-text">Your email is secure and will only be used for essential communication.</p>
+        </div>
+        <button class="btn-primary" onclick="app.goToScreen('screen-transition')">Continue</button>
+      </div>
+    </div>
+
+    <!-- Journey Begins Transition Screen -->
+    <div id="screen-transition" class="screen">
+      <div class="transition-screen" style="text-align: center;">
+        <div class="emoji">✨</div>
+        <h1 style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 300; margin-bottom: 1rem;">Your Journey Begins Now</h1>
+        <p style="color: var(--text-muted); font-weight: 300; margin-bottom: 2rem;" id="transition-message">Let's dive deep into understanding the essence.</p>
+        <div style="display: flex; justify-content: center;">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emotional Questions Screen -->
+    <div id="screen-questions" class="screen">
+      <div style="width: 100%; max-width: 600px;">
+        <div style="margin-bottom: 2rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h1 style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 300;">Emotional Questions</h1>
+            <span id="question-counter" style="font-size: 0.875rem; color: var(--text-muted);">1 of 9</span>
+          </div>
+          <div class="progress-bar">
+            <div id="question-progress" class="progress-fill" style="width: 11.11%;"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <h2 id="question-text" style="font-size: 1.25rem; font-weight: 400; margin-bottom: 1rem; line-height: 1.4;"></h2>
+          <textarea id="question-answer" placeholder="Your answer..." oninput="app.updateField(app.currentQuestionId, this.value)"></textarea>
+          <p id="question-helper" class="helper-text"></p>
+        </div>
+
+        <div class="button-group">
+          <button class="btn-secondary" onclick="app.previousQuestion()" id="prev-btn">Previous</button>
+          <button class="btn-primary" onclick="app.nextQuestion()" id="next-btn">Next Question</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color & Music Screen -->
+    <div id="screen-color-music" class="screen">
+      <div class="screen-header">
+        <h1>Color & Music</h1>
+        <p>Choose the aesthetic and auditory preferences that define this exhibition.</p>
+      </div>
+      <div style="width: 100%; max-width: 500px;">
+        <div class="form-group">
+          <label>Choose a Color</label>
+          <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem;">What color represents the soul of this celebration?</p>
+          <div class="color-grid">
+            <button class="color-button" style="background-color: #dc2626;" onclick="app.selectColor('#dc2626')" title="Crimson"></button>
+            <button class="color-button" style="background-color: #f59e0b;" onclick="app.selectColor('#f59e0b')" title="Amber"></button>
+            <button class="color-button" style="background-color: #0ea5e9;" onclick="app.selectColor('#0ea5e9')" title="Sky"></button>
+            <button class="color-button" style="background-color: #8b5cf6;" onclick="app.selectColor('#8b5cf6')" title="Violet"></button>
+            <button class="color-button" style="background-color: #f43f5e;" onclick="app.selectColor('#f43f5e')" title="Rose"></button>
+            <button class="color-button" style="background-color: #64748b;" onclick="app.selectColor('#64748b')" title="Slate"></button>
+            <button class="color-button" style="background-color: #fbbf24;" onclick="app.selectColor('#fbbf24')" title="Gold"></button>
+          </div>
+          <div class="form-group">
+            <label for="custom-color">Or enter a custom color</label>
+            <input type="text" id="custom-color" placeholder="#000000 or color name" oninput="app.updateField('selectedColor', this.value)">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Their Favourite Songs</label>
+          <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem;">Share two songs that capture their spirit — the ones that always make them smile.</p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+            <div>
+              <label for="song-one" style="font-size: 0.8rem;">Favourite Song 1</label>
+              <input type="text" id="song-one" placeholder="e.g. Blinding Lights" oninput="app.updateField('songOne', this.value)">
+            </div>
+            <div>
+              <label for="artist-one" style="font-size: 0.8rem;">Artist 1</label>
+              <input type="text" id="artist-one" placeholder="e.g. The Weeknd" oninput="app.updateField('artistOne', this.value)">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <label for="song-two" style="font-size: 0.8rem;">Favourite Song 2</label>
+              <input type="text" id="song-two" placeholder="e.g. Perfect" oninput="app.updateField('songTwo', this.value)">
+            </div>
+            <div>
+              <label for="artist-two" style="font-size: 0.8rem;">Artist 2</label>
+              <input type="text" id="artist-two" placeholder="e.g. Ed Sheeran" oninput="app.updateField('artistTwo', this.value)">
+            </div>
+          </div>
+          <p class="helper-text">Both songs and their artists are required — this helps our team score the exhibition with music that feels personal.</p>
+        </div>
+
+        <button class="btn-primary" onclick="app.goToScreen('screen-review')" disabled>Continue to Review</button>
+      </div>
+    </div>
+
+    <!-- Review Screen -->
+    <div id="screen-review" class="screen">
+      <div class="screen-header">
+        <h1>Review Your Submission</h1>
+        <p>Take a moment to review everything before we proceed to the next step.</p>
+      </div>
+      <div style="width: 100%; max-width: 600px;">
+        <div id="review-sections"></div>
+
+        <div class="alert alert-warning" style="margin: 2rem 0;">
+          <strong>⚠️ Final Phase — Please Review Carefully</strong>
+          <p style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6;">This is your final opportunity to review and edit. Once you confirm, your submission becomes locked and cannot be changed. Please ensure every detail is complete, accurate, and reflects your true feelings. This is the final phase of the form before we guide you through media submission.</p>
+        </div>
+
+        <button class="btn-primary" onclick="app.showConfirmDialog()">Yes, I'm Sure — Confirm Submission</button>
+      </div>
+    </div>
+
+    <!-- ══════════════ Stage 1 — Almost There (Preparation) ══════════════ -->
+    <div id="screen-post-review" class="screen">
+      <div class="screen-header">
+        <h1>Almost There</h1>
+        <p>A few thoughtful preparations before we begin crafting your exhibition.</p>
+      </div>
+      <div style="width: 100%; max-width: 640px;">
+
+        <div class="stage-stepper">
+          <div class="stage-step is-active">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M12 3v6M12 21v-6M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7 4.9 19.1M19.1 4.9l-1.4 1.4"/></svg></div>
+            <span class="stage-step-label">Prepare</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.75"/><path d="m5 17 4.5-4.5a1.5 1.5 0 0 1 2.12 0L15 16l1.5-1.5a1.5 1.5 0 0 1 2.12 0L21 17"/></svg></div>
+            <span class="stage-step-label">Photos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg></div>
+            <span class="stage-step-label">Videos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg></div>
+            <span class="stage-step-label">Brief</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M9 11.5 11 13.5 15.5 9"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <span class="stage-step-label">Confirm</span>
+          </div>
+        </div>
+
+        <section class="section-block" style="margin-bottom: 2.5rem;">
+          <div class="section-block-header">
+            <span class="eyebrow">A Few Thoughtful Preparations</span>
+            <h2>Curating Your Memories</h2>
+            <p>The most beautiful exhibitions are built from moments that tell a story, not simply a folder of files. A little curation now makes all the difference later.</p>
+          </div>
+
+          <div class="prep-guide">
+            <div class="prep-block">
+              <div class="prep-block-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.75"/><path d="m5 17 4.5-4.5a1.5 1.5 0 0 1 2.12 0L15 16l1.5-1.5a1.5 1.5 0 0 1 2.12 0L21 17"/></svg></div>
+              <div class="prep-block-body">
+                <h3>Choosing Your Photographs</h3>
+                <p>Favor images that tell a story rather than random snapshots — the ones that make you pause.</p>
+                <div class="tag-list">
+                  <span class="tag-chip">Childhood memories</span>
+                  <span class="tag-chip">Family photographs</span>
+                  <span class="tag-chip">School memories</span>
+                  <span class="tag-chip">Graduation</span>
+                  <span class="tag-chip">Holidays</span>
+                  <span class="tag-chip">Birthday celebrations</span>
+                  <span class="tag-chip">Funny moments</span>
+                  <span class="tag-chip">Everyday moments of simply living life</span>
+                  <span class="tag-chip">Quiet, personal moments</span>
+                </div>
+                <p class="prep-note">Quality matters far more than quantity — a handful of meaningful photographs will always outshine a folder of hundreds.</p>
+              </div>
+            </div>
+
+            <div class="prep-block">
+              <div class="prep-block-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg></div>
+              <div class="prep-block-body">
+                <h3>Choosing Your Videos</h3>
+                <p>The clips that carry a feeling — laughter, movement, voices you love — bring an exhibition to life.</p>
+                <div class="tag-list">
+                  <span class="tag-chip">Laughing</span>
+                  <span class="tag-chip">Dancing</span>
+                  <span class="tag-chip">Talking</span>
+                  <span class="tag-chip">Family gatherings</span>
+                  <span class="tag-chip">Birthday celebrations</span>
+                  <span class="tag-chip">Everyday moments</span>
+                  <span class="tag-chip">Walking</span>
+                  <span class="tag-chip">Relaxing</span>
+                  <span class="tag-chip">Time with friends</span>
+                  <span class="tag-chip">Simply existing naturally</span>
+                </div>
+                <p class="prep-note">Where possible, avoid heavily edited clips — natural, unpolished memories usually create the strongest emotional experience.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <div class="button-group" id="post-review-buttons">
+          <button class="btn-primary" onclick="app.goToScreen('screen-photo-upload')">Continue</button>
+        </div>
+      </div>
+
+      <button id="floating-return-confirm" class="floating-return-btn" onclick="app.goToScreen('screen-confirm-submit')">
+        <svg class="icon-line" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M9 11.5 11 13.5 15.5 9"/><circle cx="12" cy="12" r="9"/></svg>
+        Return to Confirmation
+      </button>
+    </div>
+
+    <!-- ══════════════ Stage 2 — Photograph Upload ══════════════ -->
+    <div id="screen-photo-upload" class="screen">
+      <div class="screen-header">
+        <h1>Your Photographs</h1>
+        <p>Upload between 8 and 15 photographs.</p>
+      </div>
+      <div style="width: 100%; max-width: 640px;">
+
+        <div class="stage-stepper">
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M12 3v6M12 21v-6M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7 4.9 19.1M19.1 4.9l-1.4 1.4"/></svg></div>
+            <span class="stage-step-label">Prepare</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step is-active">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.75"/><path d="m5 17 4.5-4.5a1.5 1.5 0 0 1 2.12 0L15 16l1.5-1.5a1.5 1.5 0 0 1 2.12 0L21 17"/></svg></div>
+            <span class="stage-step-label">Photos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg></div>
+            <span class="stage-step-label">Videos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg></div>
+            <span class="stage-step-label">Brief</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M9 11.5 11 13.5 15.5 9"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <span class="stage-step-label">Confirm</span>
+          </div>
+        </div>
+
+        <div class="uploader-frame">
+          <div class="uploader-section-label">
+            <span class="uploader-section-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.75"/><path d="m5 17 4.5-4.5a1.5 1.5 0 0 1 2.12 0L15 16l1.5-1.5a1.5 1.5 0 0 1 2.12 0L21 17"/></svg></span>
+            <span>Photographs</span>
+            <span class="req-pill">Up to 15</span>
+          </div>
+
+          <uc-config
+            ctx-name="lumez-photo-uploader"
+            multiple="true"
+            multiple-max="15"
+            source-list="local"
+            img-only="true"
+            accept="image/*"
+          ></uc-config>
+          <uc-file-uploader-regular ctx-name="lumez-photo-uploader" headless class="uc-dark"></uc-file-uploader-regular>
+          <uc-upload-ctx-provider id="lumez-photo-ctx" ctx-name="lumez-photo-uploader"></uc-upload-ctx-provider>
+
+          <div class="choose-media-row">
+            <button class="btn-choose" onclick="app.openPicker('lumez-photo-ctx')">
+              <svg class="icon-line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.75"/><path d="m5 17 4.5-4.5a1.5 1.5 0 0 1 2.12 0L15 16l1.5-1.5a1.5 1.5 0 0 1 2.12 0L21 17"/></svg>
+              Choose Photographs
+            </button>
+          </div>
+
+          <div id="photo-upload-progress" class="upload-progress-banner">
+            <span class="spinner"></span>
+            <span id="photo-upload-progress-text">Uploading your photographs...</span>
+          </div>
+
+          <div class="upload-status-row">
+            <span id="photo-count-chip" class="upload-status-chip">0 Photos Uploaded</span>
+          </div>
+          <p id="photo-remaining-note" class="remaining-note"></p>
+
+          <div>
+            <p class="gallery-label">
+              <svg class="icon-line" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+              Uploaded Photographs
+            </p>
+            <div id="photo-gallery" class="media-gallery"></div>
+          </div>
+        </div>
+
+        <p class="privacy-note">Your photographs are uploaded securely and used exclusively to create your personalized Lumez Birthday Exhibition.</p>
+
+        <div class="button-group">
+          <button class="btn-secondary" onclick="app.goToScreen('screen-post-review')">Previous</button>
+          <button id="photo-continue-btn" class="btn-primary" onclick="app.goToScreen('screen-video-upload')" disabled>Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ Stage 3 — Video Upload ══════════════ -->
+    <div id="screen-video-upload" class="screen">
+      <div class="screen-header">
+        <h1>Your Videos</h1>
+        <p>Upload between 3 and 5 videos. Videos should remain under 1 minute for the best cinematic experience.</p>
+      </div>
+      <div style="width: 100%; max-width: 640px;">
+
+        <div class="stage-stepper">
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M12 3v6M12 21v-6M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7 4.9 19.1M19.1 4.9l-1.4 1.4"/></svg></div>
+            <span class="stage-step-label">Prepare</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.75"/><path d="m5 17 4.5-4.5a1.5 1.5 0 0 1 2.12 0L15 16l1.5-1.5a1.5 1.5 0 0 1 2.12 0L21 17"/></svg></div>
+            <span class="stage-step-label">Photos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step is-active">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg></div>
+            <span class="stage-step-label">Videos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg></div>
+            <span class="stage-step-label">Brief</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M9 11.5 11 13.5 15.5 9"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <span class="stage-step-label">Confirm</span>
+          </div>
+        </div>
+
+        <div class="uploader-frame">
+          <div class="uploader-section-label">
+            <span class="uploader-section-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg></span>
+            <span>Videos</span>
+            <span class="req-pill">Up to 5</span>
+          </div>
+
+          <uc-config
+            ctx-name="lumez-video-uploader"
+            multiple="true"
+            multiple-max="5"
+            source-list="local"
+            img-only="false"
+            accept="video/*"
+          ></uc-config>
+          <uc-file-uploader-regular ctx-name="lumez-video-uploader" headless class="uc-dark"></uc-file-uploader-regular>
+          <uc-upload-ctx-provider id="lumez-video-ctx" ctx-name="lumez-video-uploader"></uc-upload-ctx-provider>
+
+          <div class="choose-media-row">
+            <button class="btn-choose" onclick="app.openPicker('lumez-video-ctx')">
+              <svg class="icon-line" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg>
+              Choose Videos
+            </button>
+          </div>
+
+          <div id="video-upload-progress" class="upload-progress-banner">
+            <span class="spinner"></span>
+            <span id="video-upload-progress-text">Uploading your videos...</span>
+          </div>
+
+          <div class="upload-status-row">
+            <span id="video-count-chip" class="upload-status-chip">0 Videos Uploaded</span>
+          </div>
+          <p id="video-remaining-note" class="remaining-note"></p>
+
+          <div>
+            <p class="gallery-label">
+              <svg class="icon-line" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+              Uploaded Videos
+            </p>
+            <div id="video-gallery" class="media-gallery"></div>
+          </div>
+        </div>
+
+        <p class="privacy-note">Your videos are uploaded securely and used exclusively to create your personalized Lumez Birthday Exhibition.</p>
+
+        <div class="button-group">
+          <button class="btn-secondary" onclick="app.goToScreen('screen-photo-upload')">Previous</button>
+          <button id="video-continue-btn" class="btn-primary" onclick="app.goToScreen('screen-pdf-upload')" disabled>Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ Stage 4 — Download & Upload Your PDF Brief ══════════════ -->
+    <div id="screen-pdf-upload" class="screen">
+      <div class="screen-header">
+        <h1>Your Memory Guide</h1>
+        <p>Download your personalised PDF brief, then upload that same PDF below.</p>
+        <p>The PDF already contains a summary of everything you've submitted. It does not need to be completed or filled in.</p>
+      </div>
+      <div style="width: 100%; max-width: 640px;">
+
+        <div class="stage-stepper">
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M12 3v6M12 21v-6M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7 4.9 19.1M19.1 4.9l-1.4 1.4"/></svg></div>
+            <span class="stage-step-label">Prepare</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.75"/><path d="m5 17 4.5-4.5a1.5 1.5 0 0 1 2.12 0L15 16l1.5-1.5a1.5 1.5 0 0 1 2.12 0L21 17"/></svg></div>
+            <span class="stage-step-label">Photos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg></div>
+            <span class="stage-step-label">Videos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step is-active">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg></div>
+            <span class="stage-step-label">Brief</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M9 11.5 11 13.5 15.5 9"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <span class="stage-step-label">Confirm</span>
+          </div>
+        </div>
+
+        <div class="upload-download-row" id="pdf-step-one">
+          <div class="upload-download-copy">
+            <h3>Download Your PDF Brief</h3>
+            <p>This downloads the personalised PDF generated from your submission.</p>
+          </div>
+          <button id="pdf-download-btn" class="btn-primary" onclick="app.downloadPDF()" style="width: auto; padding: 0.85rem 2rem;">
+            <svg class="icon-line" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download PDF Brief
+          </button>
+          <div id="pdf-download-success" class="pdf-download-success">
+            <svg class="icon-line" viewBox="0 0 24 24" style="width:13px;height:13px;stroke-width:2.6;"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Downloaded</span>
+          </div>
+        </div>
+
+        <div class="uploader-frame step-locked" id="pdf-step-two">
+          <div class="uploader-section-label">
+            <span class="uploader-section-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg></span>
+            <span>Step Two</span>
+            <span class="req-pill">1 Required</span>
+          </div>
+
+          <uc-config
+            ctx-name="lumez-pdf-uploader"
+            multiple="false"
+            multiple-max="1"
+            source-list="local"
+            img-only="false"
+            accept="application/pdf"
+          ></uc-config>
+          <uc-file-uploader-regular ctx-name="lumez-pdf-uploader" headless class="uc-dark"></uc-file-uploader-regular>
+          <uc-upload-ctx-provider id="lumez-pdf-ctx" ctx-name="lumez-pdf-uploader"></uc-upload-ctx-provider>
+
+          <div class="choose-media-row">
+            <button id="pdf-choose-btn" class="btn-choose" onclick="app.openPicker('lumez-pdf-ctx')" disabled>
+              <svg class="icon-line" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg>
+              Upload Downloaded PDF
+            </button>
+          </div>
+
+          <div id="pdf-upload-progress" class="upload-progress-banner">
+            <span class="spinner"></span>
+            <span id="pdf-upload-progress-text">Uploading your brief...</span>
+          </div>
+
+          <div id="pdf-gallery"></div>
+          <div id="pdf-required-note" class="pdf-required-note">
+            <svg class="icon-line" viewBox="0 0 24 24" style="width:15px;height:15px;flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <span>Your PDF brief hasn't been uploaded yet — it's required before your journey can be completed.</span>
+          </div>
+        </div>
+
+        <p class="privacy-note">Everything you share is removed from our storage once your exhibition is complete.</p>
+
+        <div class="button-group">
+          <button class="btn-secondary" onclick="app.goToScreen('screen-video-upload')">Previous</button>
+          <button id="pdf-continue-btn" class="btn-primary" onclick="app.goToScreen('screen-confirm-submit')" disabled>Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ Stage 5 — Confirm & Submit ══════════════ -->
+    <div id="screen-confirm-submit" class="screen">
+      <div class="screen-header">
+        <h1>Confirm &amp; Submit</h1>
+        <p>Once everything has been uploaded, your exhibition is ready to enter production.</p>
+      </div>
+      <div style="width: 100%; max-width: 640px;">
+
+        <div class="stage-stepper">
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M12 3v6M12 21v-6M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7 4.9 19.1M19.1 4.9l-1.4 1.4"/></svg></div>
+            <span class="stage-step-label">Prepare</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.75"/><path d="m5 17 4.5-4.5a1.5 1.5 0 0 1 2.12 0L15 16l1.5-1.5a1.5 1.5 0 0 1 2.12 0L21 17"/></svg></div>
+            <span class="stage-step-label">Photos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg></div>
+            <span class="stage-step-label">Videos</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg></div>
+            <span class="stage-step-label">Brief</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step is-active">
+            <div class="stage-step-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M9 11.5 11 13.5 15.5 9"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <span class="stage-step-label">Confirm</span>
+          </div>
+        </div>
+
+        <div class="alert alert-warning" style="text-align: center; margin-bottom: 2.5rem;">
+          <p style="font-size: 0.9rem; line-height: 1.6;">We'll contact you within 24 hours using your Order ID together with your billing details. If you need assistance at any time, feel free to reach us at <strong>binax057@gmail.com</strong>.</p>
+        </div>
+
+        <button class="action-card" onclick="app.goToScreen('screen-post-review', { returnToReview: true })">
+          <span class="action-card-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M12 3v6M12 21v-6M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7 4.9 19.1M19.1 4.9l-1.4 1.4"/></svg></span>
+          <span class="action-card-body">
+            <h3>Review Preparation Guide</h3>
+            <p>Revisit the notes on choosing meaningful photographs and videos.</p>
+          </span>
+          <svg class="action-card-arrow icon-line" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+
+        <button class="action-card" onclick="app.goToScreen('screen-photo-upload', { returnToReview: true })">
+          <span class="action-card-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.75"/><path d="m5 17 4.5-4.5a1.5 1.5 0 0 1 2.12 0L15 16l1.5-1.5a1.5 1.5 0 0 1 2.12 0L21 17"/></svg></span>
+          <span class="action-card-body">
+            <h3>Edit Photographs</h3>
+            <p id="confirm-photo-status">No photographs uploaded yet</p>
+          </span>
+          <svg class="action-card-arrow icon-line" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+
+        <button class="action-card" onclick="app.goToScreen('screen-video-upload', { returnToReview: true })">
+          <span class="action-card-icon"><svg class="icon-line" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg></span>
+          <span class="action-card-body">
+            <h3>Edit Videos</h3>
+            <p id="confirm-video-status">No videos uploaded yet</p>
+          </span>
+          <svg class="action-card-arrow icon-line" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+
+        <button class="action-card" onclick="app.goToScreen('screen-pdf-upload', { returnToReview: true })">
+          <span class="action-card-icon"><svg class="icon-line" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg></span>
+          <span class="action-card-body">
+            <h3>Edit PDF Brief</h3>
+            <p id="confirm-pdf-status">Not uploaded yet</p>
+          </span>
+          <svg class="action-card-arrow icon-line" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+
+        <button id="end-journey-btn" class="btn-primary" onclick="app.goToScreen('screen-finalappreciation')" style="margin-top: 1.5rem; padding: 1.25rem; font-size: 1.125rem; letter-spacing: 0.02em;" disabled>I've Uploaded Everything — Begin My Exhibition</button>
+      </div>
+    </div>
+
+    <!-- Final Appreciation Screen -->
+    <div id="screen-finalappreciation" class="screen">
+      <div class="final-appreciation" style="max-width: 600px; padding: 2rem 0;">
+        <div style="font-size: 5rem; margin-bottom: 2.5rem; animation: float 3s ease-in-out infinite;">✨</div>
+        <h1 style="font-family: var(--font-display); font-size: 3.5rem; font-weight: 300; margin-bottom: 2rem; color: var(--gold); line-height: 1.2;">Your Destination is Reached</h1>
+        
+        <div style="text-align: left; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem; margin-bottom: 2.5rem; position: relative; overflow: hidden;">
+          <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gold);"></div>
+          <p style="font-size: 1.125rem; color: var(--text); line-height: 1.8; margin-bottom: 1.5rem; font-weight: 300; font-style: italic;">"You have given something truly extraordinary today."</p>
+          <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem;">In these moments of reflection, you've captured the essence of someone special—the stories that define them, the strength that carries them, and the joy that radiates from their soul. You've woven together memories, emotions, and love into a narrative that will now become a masterpiece of cinematic storytelling.</p>
+          <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem;">This exhibition will be more than a video. It will be a mirror reflecting all the ways this person has touched your life and the lives of those around them. We are honored to turn your love into light.</p>
+          <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.8;">Thank you for your honesty, your vulnerability, and your profound love. What you've created here will be treasured forever.</p>
+        </div>
+
+        <div class="journey-id" style="background: rgba(212,176,122,0.05); border-color: var(--gold-dim); padding: 1.5rem;">
+          <p style="font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem; font-weight: 600;">Journey Registration ID</p>
+          <p id="final-journey-id" style="font-family: monospace; font-size: 1.25rem; color: var(--text); letter-spacing: 0.05em;"></p>
+        </div>
+
+        <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); opacity: 0.6;">
+          <p style="font-size: 0.875rem; color: var(--text-faint); font-style: italic; letter-spacing: 0.05em;">Lumez — We Turn Love Into Light</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal">
+      <h2>Confirm Final Submission</h2>
+      <p>This action cannot be undone. Your submission will be locked and you'll proceed to the media submission instructions.</p>
+      <p style="margin-bottom: 1.5rem;"><strong>Are you absolutely certain that everything is complete and correct?</strong></p>
+      <div class="modal-buttons">
+        <button class="btn-secondary" onclick="app.closeConfirmDialog()">Go Back & Review</button>
+        <button class="btn-primary" onclick="app.finalConfirm()">Yes, Confirm Submission</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════════════════════
+    // LUMEZ HEARTFORGE v9.0 — STATIC HTML APPLICATION
+    // Production-Ready Edition with Full QA Improvements
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    // A properly formatted email requires: something@something.something,
+    // with no whitespace anywhere. (The previous pattern was a character
+    // class — [\S+@\S+\.\S+] — which just meant "one or more non-space
+    // characters" and accepted any text with no spaces in it.)
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Only this exact email may activate a journey. Compared case-insensitively
+    // since email addresses (and Gmail specifically) are not case-sensitive.
+    const AUTHORIZED_ADMIN_EMAIL = 'austinze49@gmail.com';
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // ★ UPLOADCARE PUBLIC KEY — PASTE YOUR PUBLIC API KEY BELOW ★
+    // Replace the placeholder string with your Uploadcare Public API Key from
+    // your dashboard (Settings → API keys). Only the PUBLIC key ever belongs
+    // here — never paste your Secret key into frontend code.
+    // Nothing else in this file needs to change.
+    // ═══════════════════════════════════════════════════════════════════════════
+    const UPLOADCARE_PUBLIC_KEY = "ba7d5a4bcae5d6cfa35c";
+
+    const QUESTIONS = [
+      {
+        id: 'threeWords',
+        question: 'Beyond their name, what three words truly capture the essence of them?',
+        placeholder: 'e.g., Fiercely gentle, unpredictably kind, quietly unstoppable...',
+        helperText: 'Think about their spirit, their impact on others, or the unique way they navigate the world. These words will be the heart of their story.'
+      },
+      {
+        id: 'signaturePhrase',
+        question: 'What is a phrase or saying that is uniquely theirs — something only they would say?',
+        placeholder: 'That one line only they would say...',
+        helperText: 'It could be a quirky catchphrase, a piece of wisdom, or a comforting remark. Share the story behind it, if there is one.'
+      },
+      {
+        id: 'unforgettableMemory',
+        question: 'Recall a single, vivid moment with them that is etched in your memory. What made it unforgettable?',
+        placeholder: 'Describe the moment in detail...',
+        helperText: 'Describe the scene, the feelings, and why this particular moment holds such significance for you. It does not have to be grand; often, the quiet moments speak loudest.'
+      },
+      {
+        id: 'quietStrength',
+        question: 'What quiet strength have they shown recently, perhaps through a challenge they faced privately?',
+        placeholder: 'Describe the moment of resilience...',
+        helperText: 'We all carry unseen burdens. Share a moment where they demonstrated remarkable resilience or courage, even if few others witnessed it.'
+      },
+      {
+        id: 'guaranteedLaugh',
+        question: 'What is guaranteed to break their serious face and make them laugh without fail?',
+        placeholder: 'The guaranteed laugh trigger...',
+        helperText: 'Inside jokes, a certain voice they do, a meme they send too often. What flips their joy switch?'
+      },
+      {
+        id: 'hiddenInsecurity',
+        question: 'What is something they are insecure about that you wish they could see through your eyes?',
+        placeholder: 'What you wish they could see in themselves...',
+        helperText: 'We all judge ourselves too harshly. What do they apologize for or hide that you think is actually beautiful or magnetic?'
+      },
+      {
+        id: 'adorableHabit',
+        question: 'What is a tiny, almost unnoticeable habit they have that you find endearing?',
+        placeholder: 'That little thing that makes you smile...',
+        helperText: 'The way they hum while cooking, how they always check the weather, the face they make when concentrating. The detail only love catches.'
+      },
+      {
+        id: 'lifeLesson',
+        question: 'What is the most important thing they have taught you, either intentionally or just by being themselves?',
+        placeholder: 'What they gave you that you will carry forever...',
+        helperText: 'Patience, loyalty, how to believe in yourself. What did they give you that you will carry forever?'
+      },
+      {
+        id: 'desiredFeeling',
+        question: 'If this exhibition could leave them with just one profound feeling, what must it be?',
+        placeholder: 'The one feeling that would change everything...',
+        helperText: 'Loved? Seen? Proud? Peaceful? Worthy? This single word becomes the anchor for their entire exhibition.'
+      }
+    ];
+
+    class JourneyApp {
+      constructor() {
+        this.state = this.loadState();
+        this.currentQuestionIndex = this.getSafeQuestionIndex(this.state.currentQuestionIndex);
+        this.currentQuestionId = QUESTIONS[this.currentQuestionIndex].id;
+        this.init();
+      }
+
+      init() {
+        this.render();
+        this.initUploader();
+        window.addEventListener('hashchange', () => this.handleHashChange());
+
+        // Uploads/removals debounce their save (see scheduleSave) for
+        // responsiveness. Flush it immediately if the tab is hidden or
+        // closed so nothing pending is ever lost to that debounce.
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') this.flushSave();
+        });
+        window.addEventListener('pagehide', () => this.flushSave());
+      }
+
+      loadState() {
+        const hash = window.location.hash.substring(1);
+        if (hash && hash.startsWith('j=')) {
+          try {
+            const decoded = JSON.parse(atob(hash.substring(2)));
+            return this.decodeState(decoded);
+          } catch (e) {
+            console.error('Error decoding hash:', e);
+          }
+        }
+
+        const journeyId = this.getJourneyIdFromStorage();
+        if (journeyId) {
+          const stored = localStorage.getItem(this.getStorageKey(journeyId));
+          if (stored) {
+            try {
+              return this.restorePersistedState(JSON.parse(stored));
+            } catch (e) {
+              console.error('Error restoring stored journey:', e);
+            }
+          }
+        }
+
+        return this.getDefaultState();
+      }
+
+      getDefaultState() {
+        return {
+          adminEmail: '',
+          isActivated: false,
+          activatedAt: 0,
+          hasBegun: false,
+          journeyId: '',
+          clientName: '',
+          birthdayPersonName: '',
+          clientEmail: '',
+          relationshipStory: '',
+          threeWords: '',
+          signaturePhrase: '',
+          unforgettableMemory: '',
+          quietStrength: '',
+          guaranteedLaugh: '',
+          hiddenInsecurity: '',
+          adorableHabit: '',
+          lifeLesson: '',
+          desiredFeeling: '',
+          selectedColor: '',
+          songOne: '',
+          artistOne: '',
+          songTwo: '',
+          artistTwo: '',
+          uploadedMedia: [],
+          pdfBriefDownloaded: false,
+          currentScreen: 'screen-admin-setup',
+          lastActiveScreen: 'screen-client-name',
+          currentQuestionIndex: 0,
+          isJourneyComplete: false,
+          completedAt: null,
+          returnToReviewScreen: null,
+          hasReachedConfirmScreen: false,
+          hasConfirmedReview: false
+        };
+      }
+
+      getSafeQuestionIndex(index) {
+        const parsed = Number(index);
+        if (Number.isInteger(parsed) && parsed >= 0 && parsed < QUESTIONS.length) {
+          return parsed;
+        }
+        return 0;
+      }
+
+      getResumeScreen(currentScreen, fallbackScreen) {
+        if (currentScreen && !['screen-admin-setup', 'screen-welcome', 'screen-entrance'].includes(currentScreen)) {
+          return currentScreen;
+        }
+        return fallbackScreen || 'screen-client-name';
+      }
+
+      restorePersistedState(storedState) {
+        const baseState = {
+          ...this.getDefaultState(),
+          ...storedState
+        };
+
+        // A completed journey is permanently locked to the final screen.
+        // No other screen — including "Welcome Back" — should ever show again.
+        if (baseState.isJourneyComplete) {
+          return {
+            ...baseState,
+            currentQuestionIndex: this.getSafeQuestionIndex(baseState.currentQuestionIndex),
+            lastActiveScreen: 'screen-finalappreciation',
+            currentScreen: 'screen-finalappreciation'
+          };
+        }
+
+        const resumeScreen = this.getResumeScreen(baseState.currentScreen, baseState.lastActiveScreen);
+
+        // Until the client has pressed Begin, every refresh must return
+        // them to "Welcome to Lumez" — never "Welcome Back." Only once
+        // hasBegun is true does "Welcome Back" become reachable, and from
+        // then on "Welcome to Lumez" is retired for good.
+        const landingScreen = !baseState.isActivated
+          ? 'screen-admin-setup'
+          : (baseState.hasBegun ? 'screen-welcome' : 'screen-entrance');
+
+        return {
+          ...baseState,
+          currentQuestionIndex: this.getSafeQuestionIndex(baseState.currentQuestionIndex),
+          lastActiveScreen: resumeScreen,
+          currentScreen: landingScreen
+        };
+      }
+
+      decodeState(payload) {
+        const an = Array.isArray(payload.an) ? payload.an : [];
+        const isComplete = Array.isArray(payload.cs) && payload.cs.includes('complete');
+        const resumeScreen = this.getResumeScreen(payload.ls, 'screen-client-name');
+
+        return {
+          ...this.getDefaultState(),
+          isActivated: true,
+          hasBegun: Boolean(payload.hb),
+          journeyId: payload.sid || '',
+          clientName: payload.cn || '',
+          birthdayPersonName: payload.bp || '',
+          relationshipStory: payload.st || '',
+          clientEmail: payload.em || '',
+          threeWords: an[0] || '',
+          signaturePhrase: an[1] || '',
+          unforgettableMemory: an[2] || '',
+          quietStrength: an[3] || '',
+          guaranteedLaugh: an[4] || '',
+          hiddenInsecurity: an[5] || '',
+          adorableHabit: an[6] || '',
+          lifeLesson: an[7] || '',
+          desiredFeeling: an[8] || '',
+          currentQuestionIndex: this.getSafeQuestionIndex(payload.cq),
+          selectedColor: payload.cl || '',
+          songOne: payload.s1 || '',
+          artistOne: payload.a1 || '',
+          songTwo: payload.s2 || '',
+          artistTwo: payload.a2 || '',
+          uploadedMedia: Array.isArray(payload.me)
+            ? payload.me.map((f) => ({ uuid: f[0] || '', cdnUrl: f[1] || '', name: f[2] || '', kind: f[3] || 'photo', timestamp: f[4] || null }))
+            : [],
+          isJourneyComplete: isComplete,
+          lastActiveScreen: isComplete ? 'screen-finalappreciation' : resumeScreen,
+          currentScreen: isComplete
+            ? 'screen-finalappreciation'
+            : (Boolean(payload.hb) ? 'screen-welcome' : 'screen-entrance')
+        };
+      }
+
+      encodeState() {
+        const resumeScreen = this.getResumeScreen(
+          ['screen-admin-setup', 'screen-welcome', 'screen-entrance'].includes(this.state.currentScreen)
+            ? this.state.lastActiveScreen
+            : this.state.currentScreen,
+          this.state.lastActiveScreen
+        );
+
+        const payload = {
+          v: 2,
+          ts: Date.now(),
+          sid: this.state.journeyId,
+          hb: this.state.hasBegun ? 1 : 0,
+          cn: this.state.clientName,
+          bp: this.state.birthdayPersonName,
+          st: this.state.relationshipStory,
+          em: this.state.clientEmail,
+          an: [
+            this.state.threeWords,
+            this.state.signaturePhrase,
+            this.state.unforgettableMemory,
+            this.state.quietStrength,
+            this.state.guaranteedLaugh,
+            this.state.hiddenInsecurity,
+            this.state.adorableHabit,
+            this.state.lifeLesson,
+            this.state.desiredFeeling,
+            '', '', ''
+          ],
+          cq: this.getSafeQuestionIndex(this.state.currentQuestionIndex),
+          cl: this.state.selectedColor,
+          s1: this.state.songOne,
+          a1: this.state.artistOne,
+          s2: this.state.songTwo,
+          a2: this.state.artistTwo,
+          so: [],
+          se: null,
+          ac: ['', '', ''],
+          me: this.state.uploadedMedia.map((f) => [f.uuid, f.cdnUrl, f.name, f.kind || 'photo', f.timestamp || null]),
+          gi: [],
+          dr: [],
+          gf: '',
+          cs: this.state.isJourneyComplete ? ['welcome', 'complete'] : ['welcome'],
+          ls: resumeScreen
+        };
+        return 'j=' + btoa(JSON.stringify(payload));
+      }
+
+      getSiteNamespace() {
+        // Scope storage to THIS deployment so that different repositories
+        // hosted under the same GitHub Pages account (e.g.
+        // yourname.github.io/repo-a and yourname.github.io/repo-b) never
+        // read or write each other's saved journeys. localStorage is
+        // scoped to the origin (protocol + host), NOT the path, so
+        // without this every repo on the same github.io account would
+        // otherwise share one pool of storage.
+        const path = window.location.pathname.replace(/\/[^/]*$/, '');
+        const segments = path.split('/').filter(Boolean);
+        // First path segment is the repo name for project pages
+        // (yourname.github.io/repo-name/...). Falls back to 'root'
+        // for custom domains or root deployments.
+        return segments.length ? segments[0] : 'root';
+      }
+
+      getStorageKey(journeyId) {
+        return `lumez_journey_${this.getSiteNamespace()}_${journeyId}`;
+      }
+
+      getJourneyIdFromStorage() {
+        const prefix = `lumez_journey_${this.getSiteNamespace()}_`;
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key.startsWith(prefix)) {
+            return key.replace(prefix, '');
+          }
+        }
+        return null;
+      }
+
+      saveState() {
+        if (this.state.journeyId) {
+          this.state.currentQuestionIndex = this.getSafeQuestionIndex(this.currentQuestionIndex);
+          localStorage.setItem(this.getStorageKey(this.state.journeyId), JSON.stringify(this.state));
+          if (this.state.isActivated) {
+            window.history.replaceState(null, '', `#${this.encodeState()}`);
+          }
+        }
+      }
+
+      // Defers the actual persistence work (JSON.stringify + localStorage
+      // + history.replaceState) a short beat instead of running it
+      // synchronously inside every upload/removal event handler. During a
+      // burst of uploads this collapses many redundant writes into one,
+      // so the upload UI itself never waits on storage I/O. Time-bounded
+      // (not requestIdleCallback) so a save is still guaranteed promptly
+      // even under continuous activity.
+      scheduleSave() {
+        if (this._saveTimer) return;
+        this._saveTimer = setTimeout(() => {
+          this._saveTimer = null;
+          this.saveState();
+        }, 250);
+      }
+
+      // Forces any pending debounced save to happen immediately. Used
+      // right before the page might go away, so a save that was
+      // deliberately delayed for performance is never actually lost.
+      flushSave() {
+        if (this._saveTimer) {
+          clearTimeout(this._saveTimer);
+          this._saveTimer = null;
+          this.saveState();
+        }
+      }
+
+      generateJourneyId() {
+        return 'LUM-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+      }
+
+      activateJourney() {
+        const email = document.getElementById('admin-email').value.trim();
+        if (!email) {
+          alert('Please enter an email address');
+          return;
+        }
+        if (!EMAIL_REGEX.test(email)) {
+          alert('Please enter a valid email address');
+          return;
+        }
+        if (email.toLowerCase() !== AUTHORIZED_ADMIN_EMAIL) {
+          alert('Access denied. This email is not authorized to activate a journey.');
+          return;
+        }
+
+        this.state.adminEmail = email;
+        this.state.isActivated = true;
+        this.state.activatedAt = Date.now();
+        this.state.journeyId = this.generateJourneyId();
+        this.state.currentQuestionIndex = 0;
+        this.currentQuestionIndex = 0;
+        this.currentQuestionId = QUESTIONS[0].id;
+        this.state.currentScreen = 'screen-entrance';
+        this.state.lastActiveScreen = 'screen-client-name';
+        this.saveState();
+        this.render();
+      }
+
+      beginJourney() {
+        this.state.hasBegun = true;
+        this.saveState();
+        this.goToScreen('screen-client-name');
+      }
+
+      continueJourney() {
+        const resumeScreen = this.getResumeScreen(this.state.lastActiveScreen, 'screen-client-name');
+        this.goToScreen(resumeScreen, {
+          preserveQuestionIndex: resumeScreen === 'screen-questions'
+        });
+      }
+
+      updateField(field, value) {
+        this.state[field] = value;
+        this.saveState();
+        this.refreshContinueButtonState();
+      }
+
+      // Single source of truth for "is this step's required input complete?"
+      // Mirrors the validation already enforced in goToScreen(), so the button
+      // state and the navigation guard can never disagree.
+      isStepValid(screenId) {
+        switch (screenId) {
+          case 'screen-client-name':
+            return Boolean(this.state.clientName?.trim()) && Boolean(this.state.birthdayPersonName?.trim());
+          case 'screen-story':
+            return Boolean(this.state.relationshipStory?.trim());
+          case 'screen-email':
+            return Boolean(this.state.clientEmail?.trim()) && EMAIL_REGEX.test(this.state.clientEmail.trim());
+          case 'screen-questions':
+            return Boolean(this.state[this.currentQuestionId]?.trim());
+          case 'screen-color-music':
+            return Boolean(this.state.selectedColor?.trim())
+              && Boolean(this.state.songOne?.trim())
+              && Boolean(this.state.artistOne?.trim())
+              && Boolean(this.state.songTwo?.trim())
+              && Boolean(this.state.artistTwo?.trim());
+          default:
+            return true;
+        }
+      }
+
+      // Enables/disables the Continue (or Next Question) button for the
+      // screen currently on display. Called after every render and after
+      // every keystroke, so the button state is always live — never something
+      // the user can outrun by clicking fast.
+      refreshContinueButtonState() {
+        const screenId = this.state.currentScreen;
+        const validatedScreens = ['screen-client-name', 'screen-story', 'screen-email', 'screen-questions', 'screen-color-music'];
+        if (!validatedScreens.includes(screenId)) return;
+
+        const isValid = this.isStepValid(screenId);
+
+        if (screenId === 'screen-questions') {
+          const nextButton = document.getElementById('next-btn');
+          if (nextButton) nextButton.disabled = !isValid;
+          return;
+        }
+
+        const screenElement = document.getElementById(screenId);
+        if (!screenElement) return;
+        const primaryButton = screenElement.querySelector('.btn-primary');
+        if (primaryButton) primaryButton.disabled = !isValid;
+      }
+
+      goToScreen(screenId, options = {}) {
+        const { preserveQuestionIndex = false, returnToReview = false, questionIndex = null } = options;
+        if (returnToReview) {
+          this.state.returnToReviewScreen = this.state.currentScreen;
+        } else if (screenId === this.state.returnToReviewScreen) {
+          // If navigating back to the review screen, clear the flag
+          this.state.returnToReviewScreen = null;
+        }
+
+        // Prevent returning to admin setup if journey is activated
+        if (screenId === 'screen-admin-setup' && this.state.isActivated) {
+          console.warn('Admin setup is locked for activated journeys');
+          return;
+        }
+
+        // A completed journey is permanently locked to the final screen —
+        // no navigation away from it is allowed, from any source.
+        if (this.state.isJourneyComplete && screenId !== 'screen-finalappreciation') {
+          console.warn('This journey is complete and is locked to the final screen');
+          return;
+        }
+
+        // Welcome to Lumez is a one-time screen: once Begin has been
+        // pressed, it is retired for good — Welcome Back takes its place
+        // on every future visit, from any source.
+        if (screenId === 'screen-entrance' && this.state.hasBegun) {
+          console.warn('Welcome to Lumez has already been started and cannot be shown again');
+          return;
+        }
+
+        // Review Your Submission is a one-way door: once the client has
+        // clicked "Yes, I'm Sure — Confirm Submission," that screen is
+        // permanently out of reach — not from Previous, not from a stale
+        // link, not from anywhere. The block runs before anything else
+        // touches screenId, so nothing downstream can override it.
+        if (screenId === 'screen-review' && this.state.hasConfirmedReview) {
+          console.warn('Review has been confirmed and can no longer be revisited');
+          return;
+        }
+
+        // The preparation guide is read-only once Confirm & Submit has ever
+        // been reached — the only way out is back to Confirm & Submit.
+        if (this.state.currentScreen === 'screen-post-review'
+          && this.state.hasReachedConfirmScreen
+          && screenId !== 'screen-confirm-submit') {
+          console.warn('Preparation guide is locked; returning to Confirm & Submit');
+          screenId = 'screen-confirm-submit';
+        }
+
+        if (this.state.currentScreen === 'screen-questions' && screenId !== 'screen-questions') {
+          if (!this.state[this.currentQuestionId]?.trim()) {
+            alert('Please answer the question before continuing');
+            return;
+          }
+        }
+
+        // Validation when LEAVING a screen
+        if (this.state.currentScreen === 'screen-client-name' && screenId !== 'screen-client-name') {
+          if (!this.state.clientName.trim() || !this.state.birthdayPersonName.trim()) {
+            alert('Please fill in both names');
+            return;
+          }
+        }
+
+        if (this.state.currentScreen === 'screen-story' && screenId !== 'screen-story') {
+          if (!this.state.relationshipStory.trim()) {
+            alert('Please share your story');
+            return;
+          }
+        }
+
+        if (this.state.currentScreen === 'screen-email' && screenId !== 'screen-email') {
+          if (!this.state.clientEmail.trim()) {
+            alert('Please enter your email');
+            return;
+          }
+          if (!EMAIL_REGEX.test(this.state.clientEmail)) {
+            alert('Please enter a valid email address');
+            return;
+          }
+        }
+
+        if (this.state.currentScreen === 'screen-color-music' && screenId !== 'screen-color-music') {
+          if (!this.isStepValid('screen-color-music')) {
+            alert('Please add both favourite songs (with artists) and a preferred color before continuing');
+            return;
+          }
+        }
+
+        if (!['screen-admin-setup', 'screen-welcome', 'screen-entrance'].includes(screenId)) {
+          this.state.lastActiveScreen = screenId;
+        }
+
+        this.state.currentScreen = screenId;
+        if (screenId === 'screen-questions') {
+          if (questionIndex !== null) {
+            this.currentQuestionIndex = this.getSafeQuestionIndex(questionIndex);
+          } else {
+            this.currentQuestionIndex = preserveQuestionIndex
+              ? this.getSafeQuestionIndex(this.state.currentQuestionIndex)
+              : 0;
+          }
+          this.currentQuestionId = QUESTIONS[this.currentQuestionIndex].id;
+          this.state.currentQuestionIndex = this.currentQuestionIndex;
+        }
+        this.saveState();
+        this.render();
+      }
+
+      nextQuestion() {
+        if (!this.state[this.currentQuestionId]?.trim()) {
+          alert('Please answer the question before continuing');
+          return;
+        }
+
+        if (this.currentQuestionIndex < QUESTIONS.length - 1) {
+          this.currentQuestionIndex++;
+          this.currentQuestionId = QUESTIONS[this.currentQuestionIndex].id;
+          this.state.currentQuestionIndex = this.currentQuestionIndex;
+          this.saveState();
+          this.render();
+        } else {
+          this.goToScreen('screen-color-music');
+        }
+      }
+
+      previousQuestion() {
+        if (this.currentQuestionIndex > 0) {
+          this.currentQuestionIndex--;
+          this.currentQuestionId = QUESTIONS[this.currentQuestionIndex].id;
+          this.state.currentQuestionIndex = this.currentQuestionIndex;
+          this.saveState();
+          this.render();
+        }
+      }
+
+      selectColor(color) {
+        this.state.selectedColor = color;
+        this.saveState();
+        this.render();
+      }
+
+      showConfirmDialog() {
+        document.getElementById('confirm-modal').classList.add('active');
+      }
+
+      closeConfirmDialog() {
+        document.getElementById('confirm-modal').classList.remove('active');
+      }
+
+      finalConfirm() {
+        this.closeConfirmDialog();
+        this.state.hasConfirmedReview = true;
+        this.saveState();
+        this.goToScreen('screen-post-review');
+      }
+
+      async downloadPDF() {
+        const btn = document.getElementById('pdf-download-btn');
+        const originalText = btn ? btn.innerHTML : 'Download PDF Brief';
+
+        try {
+          if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner" style="width: 16px; height: 16px; border-width: 2px; margin-right: 8px;"></span> Generating PDF...';
+          }
+
+          // Build the PDF directly with jsPDF's native text/drawing API instead
+          // of screenshotting a hidden DOM element with html2canvas. The
+          // screenshot approach kept failing in different ways (blank canvases
+          // from off-page capture, and then missing content because
+          // html2canvas doesn't reliably support CSS Grid layouts, plus
+          // incorrect page-slicing of a mostly-empty captured canvas).
+          // Screenshotting arbitrary HTML/CSS is inherently fragile — html2canvas
+          // only implements a subset of CSS. Drawing text straight onto the PDF
+          // is deterministic: every field goes to an exact coordinate, so there
+          // is no DOM layout, cropping, or image-slicing step that can silently
+          // drop content.
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            throw new Error('PDF library (jsPDF) failed to load.');
+          }
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: 'pt', format: 'a4', compress: true });
+          this.renderPDFDocument(doc);
+
+          if (doc.internal.getNumberOfPages() < 1) {
+            throw new Error('PDF generation produced no pages.');
+          }
+
+          doc.save(`Lumez-Brief-${this.state.journeyId || 'Draft'}.pdf`);
+
+          this.state.pdfBriefDownloaded = true;
+          this.saveState();
+          this.updatePdfStepStatus();
+        } catch (err) {
+          console.error('PDF Generation Error:', err);
+          alert('We encountered an error generating your professional brief. Please try again. If the issue persists, please contact support.');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+          }
+        }
+      }
+
+      // Every client submission automatically belongs to the active Journey
+      // (this.state.journeyId). This groups the client's identity with every
+      // uploaded file into the shape the production team works from:
+      //   Journey ID
+      //     ├─ Client Name / Client Email
+      //     ├─ Photos   [{ uuid, cdnUrl, name, timestamp }, ...]
+      //     ├─ Videos   [{ uuid, cdnUrl, name, timestamp }, ...]
+      //     └─ Memory Guide PDF { uuid, cdnUrl, name, timestamp }
+      // No manual step is required from the client — every successful
+      // Uploadcare upload is classified by MIME type and pushed straight
+      // into this structure as it happens.
+      buildJourneyRecord() {
+        const byKind = (kind) => this.state.uploadedMedia.filter((f) => f.kind === kind);
+        return {
+          journeyId: this.state.journeyId,
+          clientName: this.state.clientName,
+          clientEmail: this.state.clientEmail,
+          photos: byKind('photo'),
+          videos: byKind('video'),
+          memoryGuidePdf: byKind('pdf')[0] || null
+        };
+      }
+
+      MEDIA_LIMITS = { photo: 15, video: 5, pdf: 1 };
+      MEDIA_MIN = { photo: 8, video: 3 };
+
+      // Wires the Uploadcare inline uploaders' context providers to the
+      // app's own state. Called once during init — the uploader elements
+      // live in the DOM for the whole app lifetime, so this only needs to
+      // run a single time, not on every render.
+      initUploader() {
+        if (!UPLOADCARE_PUBLIC_KEY || UPLOADCARE_PUBLIC_KEY === 'YOUR_UPLOADCARE_PUBLIC_KEY') {
+          console.warn('Uploadcare is not configured yet — set UPLOADCARE_PUBLIC_KEY near the top of this file.');
+          return;
+        }
+
+        this.wireUploadContext('lumez-photo-uploader', 'lumez-photo-ctx', 'photo');
+        this.wireUploadContext('lumez-video-uploader', 'lumez-video-ctx', 'video');
+        this.wireUploadContext('lumez-pdf-uploader', 'lumez-pdf-ctx', 'pdf');
+
+        this.renderMediaGallery();
+        this.renderPdfCard();
+        this.updatePdfStepStatus();
+        this.updateEndJourneyButton();
+      }
+
+      // Opens a wired uploader's native file picker directly — used by the
+      // single "Choose Photographs" / "Choose Videos" / "Choose PDF Brief"
+      // buttons, bypassing Uploadcare's own multi-source start screen.
+      // Re-queries the element fresh every time (rather than caching it)
+      // so this always targets the live component instance and never a
+      // stale reference, which is what caused the picker to occasionally
+      // stop responding.
+      openPicker(ctxProviderId) {
+        // Guards only against a single tap firing initFlow() twice (touch
+        // + click duplicate events are common on mobile) — this is not a
+        // cooldown or a disabled state, it clears within a frame, so
+        // choosing another batch of files right after this is never
+        // blocked.
+        this._openingPicker = this._openingPicker || {};
+        if (this._openingPicker[ctxProviderId]) return;
+        this._openingPicker[ctxProviderId] = true;
+        requestAnimationFrame(() => { this._openingPicker[ctxProviderId] = false; });
+
+        const ctxProvider = document.getElementById(ctxProviderId);
+        try {
+          if (ctxProvider && ctxProvider.getAPI) ctxProvider.getAPI().initFlow();
+          else console.warn('Uploader not ready yet:', ctxProviderId);
+        } catch (err) {
+          console.warn('Could not open uploader picker:', err);
+        }
+      }
+
+      // Each stage now owns a single-purpose uploader (photos, videos, or
+      // the PDF brief), so the file's kind is known up front from which
+      // context fired — no MIME-based guessing required.
+      wireUploadContext(ctxName, ctxProviderId, kind) {
+        const configEl = document.querySelector(`uc-config[ctx-name="${ctxName}"]`);
+        const ctxProvider = document.getElementById(ctxProviderId);
+        if (!configEl || !ctxProvider) return;
+
+        // Guards against ever wiring the same context twice (e.g. if
+        // initUploader were re-triggered). Without this, a second wiring
+        // pass would attach a second set of listeners on top of the
+        // first, so every upload/removal would fire its handlers twice —
+        // doubling state writes and eventually causing the freezes and
+        // "stops responding" behavior. The uploader instance itself is
+        // never recreated; only the listeners are guarded here.
+        if (ctxProvider.dataset.lumezWired === 'true') return;
+        ctxProvider.dataset.lumezWired = 'true';
+
+        configEl.setAttribute('pubkey', UPLOADCARE_PUBLIC_KEY);
+
+        ctxProvider.addEventListener('file-upload-success', (e) => {
+          const detail = e.detail || {};
+          const { uuid, cdnUrl, name, internalId } = detail;
+          if (!uuid) return;
+          if (this.state.uploadedMedia.some((f) => f.uuid === uuid)) return;
+
+          const limit = this.MEDIA_LIMITS[kind];
+          const currentCount = this.state.uploadedMedia.filter((f) => f.kind === kind).length;
+
+          if (currentCount >= limit) {
+            // Politely enforce the collection limit and undo the add in
+            // the widget itself so its internal list stays in sync —
+            // shown as a calm inline note rather than a blocking alert.
+            try {
+              const api = ctxProvider.getAPI ? ctxProvider.getAPI() : null;
+              if (api && internalId) api.removeFileByInternalId(internalId);
+            } catch (err) { /* no-op */ }
+            const labels = { photo: 'photographs', video: 'videos', pdf: 'Memory Guide PDF' };
+            this.showLimitNotice(kind, `You've reached the maximum of ${limit} ${labels[kind]} — remove one to add another.`);
+            return;
+          }
+
+          const newFile = {
+            uuid,
+            cdnUrl,
+            name: name || 'Untitled file',
+            kind,
+            timestamp: Date.now(),
+            internalId
+          };
+          this.state.uploadedMedia.push(newFile);
+
+          // Append just the new card rather than rebuilding the whole
+          // gallery — keeps things fast no matter how many files are
+          // already uploaded, since existing thumbnails/videos are
+          // never re-created or re-decoded. This runs immediately so the
+          // new thumbnail appears the instant the upload finishes.
+          if (kind === 'pdf') {
+            this.renderPdfCard();
+          } else {
+            this.appendMediaCard(newFile);
+          }
+
+          // The rest (counts, button states, confirm-screen status,
+          // persisting to storage) is not needed instantly and is cheap
+          // to coalesce, so it's batched — see scheduleMediaHousekeeping.
+          // This matters most for multi-file selections, where several
+          // file-upload-success events can land within the same frame:
+          // without batching, each one would trigger its own full
+          // recount + a synchronous localStorage/history write.
+          this.scheduleMediaHousekeeping(kind);
+          this.updateUploadProgress(ctxProvider, kind);
+        });
+
+        ctxProvider.addEventListener('file-removed', (e) => {
+          const { uuid } = e.detail || {};
+          if (!uuid) return;
+          const removed = this.state.uploadedMedia.find((f) => f.uuid === uuid);
+          this.state.uploadedMedia = this.state.uploadedMedia.filter((f) => f.uuid !== uuid);
+          if (removed && removed.kind === 'pdf') {
+            this.renderPdfCard();
+          } else {
+            this.removeMediaCardElement(uuid);
+          }
+          this.scheduleMediaHousekeeping(removed ? removed.kind : kind);
+        });
+
+        ctxProvider.addEventListener('file-upload-start', () => this.updateUploadProgress(ctxProvider, kind));
+        ctxProvider.addEventListener('file-upload-progress', () => this.updateUploadProgress(ctxProvider, kind));
+        ctxProvider.addEventListener('common-upload-success', () => this.updateUploadProgress(ctxProvider, kind));
+
+        ctxProvider.addEventListener('file-upload-failed', (e) => {
+          console.error('Uploadcare upload failed:', e.detail);
+        });
+
+        ctxProvider.addEventListener('upload-error', (e) => {
+          console.error('Uploadcare upload error:', e.detail);
+        });
+      }
+
+      // Shows "Uploading 3 of 8 photographs..." while files are in flight,
+      // and hides the banner once everything in that context has finished.
+      // Each stage (photo/video/pdf) has its own banner now.
+      updateUploadProgress(ctxProvider, kind) {
+        // Uploadcare can fire progress callbacks many times a second per
+        // file. Coalesce them into a single DOM write per frame instead
+        // of reacting to every callback individually.
+        this._progressRAF = this._progressRAF || {};
+        if (this._progressRAF[kind]) return;
+
+        this._progressRAF[kind] = requestAnimationFrame(() => {
+          this._progressRAF[kind] = null;
+
+          const labels = { photo: 'photographs', video: 'videos', pdf: 'files' };
+          const banner = document.getElementById(`${kind}-upload-progress`);
+          const textEl = document.getElementById(`${kind}-upload-progress-text`);
+          if (!banner || !textEl || !ctxProvider.getOutputCollectionState) return;
+
+          let state;
+          try {
+            state = ctxProvider.getOutputCollectionState();
+          } catch (err) {
+            return;
+          }
+
+          if (state.isUploading && state.totalCount > 0) {
+            banner.classList.add('active');
+            textEl.textContent = `Uploading ${state.successCount + 1} of ${state.totalCount} ${labels[kind]}...`;
+          } else {
+            banner.classList.remove('active');
+          }
+        });
+      }
+
+      // Coalesces the small updates that follow every upload or removal
+      // (counts, Continue/End-Journey button state, the confirm screen's
+      // status lines, and persistence) into a single pass per animation
+      // frame. When several files land in quick succession — a multi-file
+      // selection, or photos and videos uploading together — this means
+      // one recount instead of one per file, which is what kept the
+      // upload buttons responsive under real usage.
+      scheduleMediaHousekeeping(kind) {
+        this._housekeepingKinds = this._housekeepingKinds || new Set();
+        if (kind) this._housekeepingKinds.add(kind);
+        if (this._housekeepingRAF) return;
+
+        this._housekeepingRAF = requestAnimationFrame(() => {
+          this._housekeepingRAF = null;
+          const kinds = this._housekeepingKinds;
+          this._housekeepingKinds = new Set();
+
+          if (kinds.has('photo') || kinds.has('video')) {
+            this.updateMediaCounts();
+          }
+          this.updateEndJourneyButton();
+          this.updateConfirmSubmitScreen();
+          this.scheduleSave();
+        });
+      }
+
+      formatBytes() {
+        return '';
+      }
+
+      escapeAttr(value) {
+        return this.escapeHtml(value).replace(/`/g, '&#96;');
+      }
+
+      // Builds a light-weight, elegant thumbnail preview for photos and
+      // videos using Uploadcare's CDN transformation syntax.
+      thumbUrl(cdnUrl) {
+        return cdnUrl ? `${cdnUrl}-/preview/300x300/-/format/auto/-/quality/smart/` : '';
+      }
+
+      // Full gallery rebuild — only needed once per screen visit (initial
+      // mount, or resuming a saved journey). Everyday additions/removals
+      // go through appendMediaCard()/removeMediaCardElement() instead so
+      // that already-rendered thumbnails and videos are never touched.
+      renderMediaGallery() {
+        const photoGallery = document.getElementById('photo-gallery');
+        const videoGallery = document.getElementById('video-gallery');
+        if (!photoGallery || !videoGallery) return;
+
+        const photos = this.state.uploadedMedia.filter((f) => f.kind === 'photo');
+        const videos = this.state.uploadedMedia.filter((f) => f.kind === 'video');
+
+        photoGallery.innerHTML = photos.map((f) => this.renderPhotoCard(f)).join('');
+        videoGallery.innerHTML = videos.map((f) => this.renderVideoCard(f)).join('');
+
+        this.loadVisibleVideos();
+        this.updateMediaCounts();
+      }
+
+      // Adds a single new card to the DOM without rebuilding the rest of
+      // the gallery. This is the key performance fix: with a full
+      // innerHTML rebuild, every existing photo/video had to be
+      // re-created (and every video re-fetched its metadata) each time a
+      // single new file was added, so the page got progressively slower
+      // the more files a client had already uploaded. Appending only the
+      // new card keeps the cost constant regardless of how many files
+      // came before it.
+      appendMediaCard(file) {
+        const galleryId = file.kind === 'photo' ? 'photo-gallery' : file.kind === 'video' ? 'video-gallery' : null;
+        if (!galleryId) return;
+        const gallery = document.getElementById(galleryId);
+        if (!gallery) return;
+        const html = file.kind === 'photo' ? this.renderPhotoCard(file) : this.renderVideoCard(file);
+        gallery.insertAdjacentHTML('beforeend', html);
+        if (file.kind === 'video') this.loadVisibleVideos();
+      }
+
+      // Removes a single card from the DOM directly, instead of
+      // rebuilding the whole gallery to reflect one fewer file.
+      removeMediaCardElement(uuid) {
+        const card = document.querySelector(`.media-card[data-uuid="${this.escapeAttr(uuid)}"]`);
+        if (card) card.remove();
+      }
+
+      // Lightweight status update — count chip, remaining-uploads copy,
+      // and Continue button state. Never touches gallery contents, so
+      // it's cheap to call after every single upload or removal.
+      updateMediaCounts() {
+        this.updateKindStatus('photo');
+        this.updateKindStatus('video');
+      }
+
+      updateKindStatus(kind) {
+        const count = this.state.uploadedMedia.filter((f) => f.kind === kind).length;
+        const min = this.MEDIA_MIN[kind];
+        const max = this.MEDIA_LIMITS[kind];
+        const noun = kind === 'photo' ? 'Photo' : 'Video';
+        const nounPluralLower = kind === 'photo' ? 'photographs' : 'videos';
+        const nounSingularLower = kind === 'photo' ? 'photograph' : 'video';
+
+        const chip = document.getElementById(`${kind}-count-chip`);
+        if (chip) {
+          chip.textContent = `${count} ${noun}${count === 1 ? '' : 's'} Uploaded (of ${max})`;
+          chip.classList.toggle('filled', count > 0);
+        }
+
+        const note = document.getElementById(`${kind}-remaining-note`);
+        if (note) {
+          if (count < min) {
+            const remaining = min - count;
+            note.textContent = `${remaining} more ${remaining === 1 ? nounSingularLower : nounPluralLower} to continue.`;
+          } else if (count < max) {
+            note.textContent = `You're all set — feel free to add up to ${max - count} more.`;
+          } else {
+            note.textContent = `You've added the full set of ${max}.`;
+          }
+        }
+
+        const continueBtn = document.getElementById(`${kind}-continue-btn`);
+        if (continueBtn) {
+          continueBtn.disabled = count < min;
+        }
+      }
+
+      // Shows a brief, calm inline message in place of the usual status
+      // line when someone tries to exceed the upload limit — no
+      // interrupting popup. Reverts to the normal status text on its own
+      // a few seconds later.
+      showLimitNotice(kind, message) {
+        const note = document.getElementById(`${kind}-remaining-note`);
+        if (!note) return;
+
+        note.textContent = message;
+        note.classList.add('limit-notice');
+
+        this._limitNoticeTimers = this._limitNoticeTimers || {};
+        clearTimeout(this._limitNoticeTimers[kind]);
+        this._limitNoticeTimers[kind] = setTimeout(() => {
+          note.classList.remove('limit-notice');
+          this.updateKindStatus(kind);
+        }, 3200);
+      }
+
+      renderPhotoCard(file) {
+        const name = this.escapeHtml(file.name);
+        const uuid = this.escapeAttr(file.uuid);
+        return `
+          <div class="media-card" data-uuid="${uuid}">
+            <div class="media-card-thumb">
+              <div class="media-card-check"><svg class="icon-line" viewBox="0 0 24 24" style="width:11px;height:11px;stroke-width:2.4;"><path d="M20 6 9 17l-5-5"/></svg></div>
+              <img src="${this.thumbUrl(file.cdnUrl)}" alt="${name}" loading="lazy">
+            </div>
+            <div class="media-card-body">
+              <p class="media-card-name" title="${name}">${name}</p>
+              <div class="media-card-actions">
+                <button class="danger" onclick="app.removeMedia('${uuid}', 'photo')">Remove</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      renderVideoCard(file) {
+        const name = this.escapeHtml(file.name);
+        const uuid = this.escapeAttr(file.uuid);
+        return `
+          <div class="media-card" data-uuid="${uuid}">
+            <div class="media-card-thumb">
+              <div class="media-card-check"><svg class="icon-line" viewBox="0 0 24 24" style="width:11px;height:11px;stroke-width:2.4;"><path d="M20 6 9 17l-5-5"/></svg></div>
+              <video data-src="${file.cdnUrl}#t=0.3" muted preload="none" playsinline onloadedmetadata="app.updateVideoDuration('${uuid}', this.duration)"></video>
+              <span class="video-badge" id="video-badge-${uuid}"><svg class="icon-line" viewBox="0 0 24 24" style="width:11px;height:11px;stroke-width:1.8;"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg> Video</span>
+            </div>
+            <div class="media-card-body">
+              <p class="media-card-name" title="${name}">${name}</p>
+              <div class="media-card-actions">
+                <button class="danger" onclick="app.removeMedia('${uuid}', 'video')">Remove</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // Video cards are given their real src lazily (see loadVisibleVideos),
+      // one at a time as they actually become visible, instead of every
+      // video firing a metadata fetch the instant it's uploaded. That kept
+      // several simultaneous video uploads from all competing for network
+      // and CPU at once, which was a big part of the sluggishness after
+      // selecting videos.
+      loadVisibleVideos() {
+        const videos = document.querySelectorAll('.media-card video[data-src]');
+        if (!videos.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+          // No IntersectionObserver support: fall back to loading them all,
+          // same as before.
+          videos.forEach((video) => {
+            video.src = video.dataset.src;
+            video.preload = 'metadata';
+            video.removeAttribute('data-src');
+          });
+          return;
+        }
+
+        this._videoObserver = this._videoObserver || new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const video = entry.target;
+            video.src = video.dataset.src;
+            video.preload = 'metadata';
+            video.removeAttribute('data-src');
+            observer.unobserve(video);
+          });
+        }, { rootMargin: '200px' });
+
+        videos.forEach((video) => this._videoObserver.observe(video));
+      }
+
+      updateVideoDuration(uuid, seconds) {
+        const badge = document.getElementById(`video-badge-${uuid}`);
+        if (!badge || !isFinite(seconds)) return;
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.round(seconds % 60).toString().padStart(2, '0');
+        badge.innerHTML = `<svg class="icon-line" viewBox="0 0 24 24" style="width:11px;height:11px;stroke-width:1.8;"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m16.5 10 5-3v10l-5-3"/></svg> ${mins}:${secs}`;
+      }
+
+      renderPdfCard() {
+        const galleryEl = document.getElementById('pdf-gallery');
+        const noteEl = document.getElementById('pdf-required-note');
+        if (!galleryEl) return;
+
+        const pdf = this.state.uploadedMedia.find((f) => f.kind === 'pdf');
+
+        if (!pdf) {
+          galleryEl.innerHTML = '';
+          if (noteEl) noteEl.style.display = 'flex';
+          return;
+        }
+
+        if (noteEl) noteEl.style.display = 'none';
+        const name = this.escapeHtml(pdf.name);
+        const uuid = this.escapeAttr(pdf.uuid);
+        galleryEl.innerHTML = `
+          <div class="pdf-card" data-uuid="${uuid}">
+            <div class="pdf-card-icon"><svg class="icon-line" viewBox="0 0 24 24" style="width:20px;height:20px;"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg></div>
+            <div class="pdf-card-info">
+              <p class="pdf-card-name" title="${name}">${name}</p>
+              <p class="pdf-card-status"><svg class="icon-line" viewBox="0 0 24 24" style="width:11px;height:11px;stroke-width:2.4;vertical-align:-1px;"><path d="M20 6 9 17l-5-5"/></svg> Uploaded successfully</p>
+            </div>
+            <div class="pdf-card-actions">
+              <button class="danger" onclick="app.removeMedia('${uuid}', 'pdf')">Remove</button>
+            </div>
+          </div>`;
+      }
+
+      // Reflects whether the PDF brief has been downloaded: marks Step
+      // One as complete with a subtle success indicator, and unlocks
+      // Step Two so the client can upload it back. Safe to call anytime
+      // (init, resume, or right after a successful download) — it's a
+      // no-op if the screen isn't in the DOM.
+      updatePdfStepStatus() {
+        const stepOne = document.getElementById('pdf-step-one');
+        const stepTwo = document.getElementById('pdf-step-two');
+        const successEl = document.getElementById('pdf-download-success');
+        const chooseBtn = document.getElementById('pdf-choose-btn');
+        if (!stepOne || !stepTwo) return;
+
+        const downloaded = Boolean(this.state.pdfBriefDownloaded);
+        stepOne.classList.toggle('completed', downloaded);
+        if (successEl) successEl.classList.toggle('visible', downloaded);
+        stepTwo.classList.toggle('step-locked', !downloaded);
+        if (chooseBtn) chooseBtn.disabled = !downloaded;
+      }
+
+      updateEndJourneyButton() {
+        const hasPdf = this.state.uploadedMedia.some((f) => f.kind === 'pdf');
+
+        const btn = document.getElementById('end-journey-btn');
+        if (btn) {
+          btn.disabled = !hasPdf;
+          btn.title = hasPdf ? '' : 'Upload your Memory Guide PDF to continue';
+        }
+
+        const pdfContinueBtn = document.getElementById('pdf-continue-btn');
+        if (pdfContinueBtn) {
+          pdfContinueBtn.disabled = !hasPdf;
+          pdfContinueBtn.title = hasPdf ? '' : 'Upload your PDF brief to continue';
+        }
+      }
+
+      // Keeps Stage 5's action-card status lines (photo/video/PDF counts)
+      // current. Safe to call from anywhere — it's a no-op if the screen
+      // isn't in the DOM yet or isn't the active screen.
+      updateConfirmSubmitScreen() {
+        const photoStatus = document.getElementById('confirm-photo-status');
+        const videoStatus = document.getElementById('confirm-video-status');
+        const pdfStatus = document.getElementById('confirm-pdf-status');
+        if (!photoStatus || !videoStatus || !pdfStatus) return;
+
+        const photos = this.state.uploadedMedia.filter((f) => f.kind === 'photo').length;
+        const videos = this.state.uploadedMedia.filter((f) => f.kind === 'video').length;
+        const pdf = this.state.uploadedMedia.some((f) => f.kind === 'pdf');
+
+        photoStatus.textContent = photos > 0
+          ? `${photos} photograph${photos === 1 ? '' : 's'} uploaded`
+          : 'No photographs uploaded yet';
+        videoStatus.textContent = videos > 0
+          ? `${videos} video${videos === 1 ? '' : 's'} uploaded`
+          : 'No videos uploaded yet';
+        pdfStatus.textContent = pdf ? 'Uploaded successfully' : 'Not uploaded yet';
+
+        this.updateEndJourneyButton();
+      }
+
+      getCtxProviderIdForKind(kind) {
+        if (kind === 'pdf') return 'lumez-pdf-ctx';
+        if (kind === 'video') return 'lumez-video-ctx';
+        return 'lumez-photo-ctx';
+      }
+
+      previewMedia(uuid) {
+        const file = this.state.uploadedMedia.find((f) => f.uuid === uuid);
+        if (file && file.cdnUrl) window.open(file.cdnUrl, '_blank', 'noopener');
+      }
+
+      removeMedia(uuid, kind) {
+        const file = this.state.uploadedMedia.find((f) => f.uuid === uuid);
+        const ctxProvider = document.getElementById(this.getCtxProviderIdForKind(kind));
+        if (file && ctxProvider && ctxProvider.getAPI) {
+          try {
+            const api = ctxProvider.getAPI();
+            if (file.internalId) api.removeFileByInternalId(file.internalId);
+          } catch (err) { /* no-op */ }
+        }
+        this.state.uploadedMedia = this.state.uploadedMedia.filter((f) => f.uuid !== uuid);
+        this.saveState();
+        if (kind === 'pdf') {
+          this.renderPdfCard();
+        } else {
+          this.removeMediaCardElement(uuid);
+          this.updateMediaCounts();
+        }
+        this.updateEndJourneyButton();
+        this.updateConfirmSubmitScreen();
+      }
+
+      replaceMedia(uuid, kind) {
+        this.removeMedia(uuid, kind);
+        const ctxProvider = document.getElementById(this.getCtxProviderIdForKind(kind));
+        try {
+          if (ctxProvider && ctxProvider.getAPI) ctxProvider.getAPI().initFlow();
+        } catch (err) { /* no-op */ }
+      }
+
+      hexToRgb(hex) {
+        const clean = String(hex || '').replace('#', '').trim();
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+        const int = parseInt(full, 16);
+        if (full.length !== 6 || Number.isNaN(int)) return null;
+        return { r: (int >> 16) & 255, g: (int >> 8) & 255, b: int & 255 };
+      }
+
+      // Lays out the entire brief directly on the jsPDF document using its
+      // native text/shape drawing API — no DOM rendering involved. `y` tracks
+      // the current vertical write position; ensureSpace() adds a new page
+      // whenever the next chunk of content wouldn't fit, so nothing gets
+      // clipped off the bottom of a page.
+      renderPDFDocument(doc) {
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const marginX = 56;
+        const marginTop = 60;
+        const marginBottom = 56;
+        const contentWidth = pageWidth - marginX * 2;
+
+        const colors = {
+          text: [26, 26, 26],
+          muted: [85, 85, 85],
+          faint: [140, 140, 140],
+          gold: [163, 128, 74],
+          border: [225, 225, 225]
+        };
+
+        let y = marginTop;
+
+        const ensureSpace = (needed) => {
+          if (y + needed > pageHeight - marginBottom) {
+            doc.addPage();
+            y = marginTop;
+          }
+        };
+
+        const displayValue = (v) => {
+          if (v === undefined || v === null) return '';
+          return String(v).trim();
+        };
+
+        const sectionTitle = (title) => {
+          ensureSpace(36);
+          doc.setFont('times', 'normal');
+          doc.setFontSize(15);
+          doc.setTextColor(...colors.text);
+          doc.text(title, marginX, y);
+          const w = doc.getTextWidth(title);
+          doc.setDrawColor(...colors.border);
+          doc.setLineWidth(0.75);
+          doc.line(marginX + w + 12, y - 4, pageWidth - marginX, y - 4);
+          y += 26;
+        };
+
+        const label = (text) => {
+          ensureSpace(14);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.5);
+          doc.setTextColor(...colors.gold);
+          doc.text(text.toUpperCase(), marginX, y);
+          y += 13;
+        };
+
+        // Writes a label + wrapped value, preserving any line breaks the
+        // client actually typed and word-wrapping each of those lines to fit
+        // the page width.
+        const labeledValue = (labelText, value, opts = {}) => {
+          const { fontSize = 11, style = 'normal', font = 'helvetica', lineHeight = 14, gapAfter = 16 } = opts;
+          label(labelText);
+          doc.setFont(font, style);
+          doc.setFontSize(fontSize);
+          doc.setTextColor(...colors.text);
+          const raw = displayValue(value) || '\u2014';
+          raw.split(/\n/).forEach((para) => {
+            const lines = doc.splitTextToSize(para.length ? para : ' ', contentWidth);
+            lines.forEach((line) => {
+              ensureSpace(lineHeight);
+              doc.text(line, marginX, y);
+              y += lineHeight;
+            });
+          });
+          y += gapAfter;
+        };
+
+        // ── Header ──
+        const now = new Date();
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(...colors.faint);
+        doc.text(`JOURNEY ID: ${displayValue(this.state.journeyId) || '\u2014'}`, pageWidth - marginX, marginTop - 22, { align: 'right' });
+        doc.text(`GENERATED: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}`, pageWidth - marginX, marginTop - 10, { align: 'right' });
+
+        doc.setFont('times', 'normal');
+        doc.setFontSize(30);
+        doc.setTextColor(...colors.text);
+        doc.text('Lumez Heartforge', marginX, y);
+        y += 20;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.setTextColor(...colors.muted);
+        doc.text('PROFESSIONAL CLIENT INTAKE BRIEF', marginX, y);
+        y += 16;
+
+        doc.setDrawColor(...colors.gold);
+        doc.setLineWidth(1.2);
+        doc.line(marginX, y, pageWidth - marginX, y);
+        y += 32;
+
+        // ── Identity & Core ──
+        sectionTitle('Identity & Core');
+        labeledValue('Submitted By', this.state.clientName, { fontSize: 12, style: 'bold' });
+        labeledValue('Celebrating', this.state.birthdayPersonName, { fontSize: 12, style: 'bold' });
+        labeledValue('Client Contact', this.state.clientEmail);
+
+        // ── Relationship Story ──
+        sectionTitle('The Relationship Story');
+        label('Their Story');
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10.5);
+        doc.setTextColor(...colors.text);
+        const storyRaw = displayValue(this.state.relationshipStory) || '\u2014';
+        storyRaw.split(/\n/).forEach((para) => {
+          const lines = doc.splitTextToSize(para.length ? para : ' ', contentWidth);
+          lines.forEach((line) => {
+            ensureSpace(14);
+            doc.text(line, marginX, y);
+            y += 14;
+          });
+        });
+        y += 24;
+
+        // ── Emotional Essence ──
+        sectionTitle('Emotional Essence');
+        QUESTIONS.forEach((q, i) => {
+          ensureSpace(20);
+          label(`Insight ${i + 1}`);
+          doc.setFont('times', 'italic');
+          doc.setFontSize(11.5);
+          doc.setTextColor(68, 68, 68);
+          doc.splitTextToSize(q.question, contentWidth).forEach((line) => {
+            ensureSpace(15);
+            doc.text(line, marginX, y);
+            y += 15;
+          });
+          y += 4;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10.5);
+          doc.setTextColor(...colors.text);
+          const answerRaw = displayValue(this.state[q.id]) || '\u2014';
+          answerRaw.split(/\n/).forEach((para) => {
+            doc.splitTextToSize(para.length ? para : ' ', contentWidth).forEach((line) => {
+              ensureSpace(14);
+              doc.text(line, marginX, y);
+              y += 14;
+            });
+          });
+          y += 20;
+        });
+
+        // ── Aesthetic Vision ──
+        sectionTitle('Aesthetic Vision');
+        label('Exhibition Color');
+        const colorHex = displayValue(this.state.selectedColor);
+        const rgb = this.hexToRgb(colorHex) || this.hexToRgb('#d4b07a');
+        ensureSpace(20);
+        if (rgb) {
+          doc.setFillColor(rgb.r, rgb.g, rgb.b);
+          doc.setDrawColor(...colors.border);
+          doc.roundedRect(marginX, y, 16, 16, 2, 2, 'FD');
+        }
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10.5);
+        doc.setTextColor(...colors.text);
+        doc.text(colorHex || 'Default Gold', marginX + 24, y + 12);
+        y += 34;
+
+        const songOneLine = [this.state.songOne, this.state.artistOne].filter(Boolean).join(' — ');
+        const songTwoLine = [this.state.songTwo, this.state.artistTwo].filter(Boolean).join(' — ');
+        labeledValue('Favourite Song 1', songOneLine);
+        labeledValue('Favourite Song 2', songTwoLine);
+
+        // ── Uploaded Media (grouped under this Journey) ──
+        sectionTitle('Uploaded Media');
+        const journeyRecord = this.buildJourneyRecord();
+        const mediaCount = this.state.uploadedMedia.length;
+        if (mediaCount === 0) {
+          labeledValue('Files Received', 'No media uploaded yet');
+        } else {
+          const renderGroup = (groupLabel, files) => {
+            if (!files.length) return;
+            label(`${groupLabel} (${files.length})`);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10.5);
+            doc.setTextColor(...colors.text);
+            files.forEach((file, i) => {
+              ensureSpace(14);
+              doc.text(`${i + 1}. ${displayValue(file.name) || 'Untitled file'}`, marginX, y);
+              y += 14;
+            });
+            y += 10;
+          };
+          renderGroup('Photographs', journeyRecord.photos);
+          renderGroup('Videos', journeyRecord.videos);
+          renderGroup('Memory Guide PDF', journeyRecord.memoryGuidePdf ? [journeyRecord.memoryGuidePdf] : []);
+          y += 6;
+        }
+
+        // ── Footer, repeated on every page ──
+        const pageCount = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= pageCount; i++) {
+          doc.setPage(i);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9);
+          doc.setTextColor(...colors.gold);
+          doc.text('WE TURN LOVE INTO LIGHT', pageWidth / 2, pageHeight - 34, { align: 'center' });
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8);
+          doc.setTextColor(...colors.faint);
+          doc.text(`\u00A9 ${now.getFullYear()} Lumez \u2014 Confidential Client Brief`, pageWidth / 2, pageHeight - 24, { align: 'center' });
+          doc.text('This document is intended for the Lumez production team only.', pageWidth / 2, pageHeight - 14, { align: 'center' });
+        }
+      }
+
+
+      handleHashChange() {
+        this.state = this.loadState();
+        this.render();
+      }
+
+      render() {
+        document.querySelectorAll('.screen').forEach(screen => {
+          screen.classList.remove('active');
+        });
+
+        const currentScreen = document.getElementById(this.state.currentScreen);
+        if (currentScreen) {
+          currentScreen.classList.add('active');
+        }
+
+        this.updateScreenContent();
+        this.refreshContinueButtonState();
+      }
+
+      updateScreenContent() {
+        switch (this.state.currentScreen) {
+          case 'screen-admin-setup':
+            document.getElementById('admin-email').value = this.state.adminEmail;
+            break;
+
+          case 'screen-welcome':
+            const greeting = this.state.clientName
+              ? `Welcome back, ${this.state.clientName}!`
+              : 'Welcome Back';
+            const message = this.state.clientName
+              ? `We're so glad you're continuing this beautiful journey for ${this.state.birthdayPersonName}.`
+              : 'Let\'s continue creating something beautiful.';
+            document.getElementById('welcome-greeting').textContent = greeting;
+            document.getElementById('welcome-message').textContent = message;
+            break;
+
+          case 'screen-client-name':
+            document.getElementById('client-name').value = this.state.clientName;
+            document.getElementById('birthday-name').value = this.state.birthdayPersonName;
+            this.updateContinueButton('screen-client-name', 'screen-story', 'Identity & Focus');
+            break;
+
+          case 'screen-story':
+            document.getElementById('story-subtitle').textContent = `Tell us about your relationship with ${this.state.birthdayPersonName || 'them'}.`;
+            document.getElementById('relationship-story').value = this.state.relationshipStory;
+            this.updateContinueButton('screen-story', 'screen-email', 'Relationship Story');
+            break;
+
+          case 'screen-email':
+            document.getElementById('client-email').value = this.state.clientEmail;
+            this.updateContinueButton('screen-email', 'screen-transition', 'Email');
+            break;
+
+          case 'screen-transition':
+            document.getElementById('transition-message').textContent = `Let's dive deep into understanding the essence of ${this.state.birthdayPersonName || 'this person'}.`;
+            setTimeout(() => {
+              if (this.state.currentScreen === 'screen-transition') {
+                this.goToScreen('screen-questions');
+              }
+            }, 3000);
+            break;
+
+          case 'screen-questions':
+            this.updateQuestionScreen();
+            this.updateQuestionContinueButton();
+            break;
+
+          case 'screen-color-music':
+            document.getElementById('custom-color').value = this.state.selectedColor;
+            document.getElementById('song-one').value = this.state.songOne;
+            document.getElementById('artist-one').value = this.state.artistOne;
+            document.getElementById('song-two').value = this.state.songTwo;
+            document.getElementById('artist-two').value = this.state.artistTwo;
+            document.querySelectorAll('.color-button').forEach(btn => {
+              btn.classList.remove('selected');
+              if (btn.style.backgroundColor === this.state.selectedColor) {
+                btn.classList.add('selected');
+              }
+            });
+            this.updateContinueButton('screen-color-music', 'screen-review', 'Aesthetic Preferences');
+            break;
+
+          case 'screen-review':
+            this.updateReviewScreen();
+            break;
+
+          case 'screen-post-review': {
+            // Once the client has reached Confirm & Submit for the first
+            // time, the preparation guide is considered completed and
+            // becomes permanently read-only: no Previous/Continue, only a
+            // way back to Confirm & Submit.
+            const locked = Boolean(this.state.hasReachedConfirmScreen);
+            const buttonGroup = document.getElementById('post-review-buttons');
+            if (buttonGroup) buttonGroup.style.display = locked ? 'none' : '';
+            const floatBtn = document.getElementById('floating-return-confirm');
+            if (floatBtn) floatBtn.classList.toggle('visible', locked || Boolean(this.state.returnToReviewScreen));
+            break;
+          }
+
+          case 'screen-photo-upload':
+            this.renderMediaGallery();
+            this.updateContinueButton('screen-photo-upload', 'screen-video-upload', 'Photographs');
+            break;
+
+          case 'screen-video-upload':
+            this.renderMediaGallery();
+            this.updateContinueButton('screen-video-upload', 'screen-pdf-upload', 'Videos');
+            break;
+
+          case 'screen-pdf-upload':
+            this.renderPdfCard();
+            this.updatePdfStepStatus();
+            this.updateEndJourneyButton();
+            this.updateContinueButton('screen-pdf-upload', 'screen-confirm-submit', 'PDF Brief');
+            break;
+
+          case 'screen-confirm-submit':
+            if (!this.state.hasReachedConfirmScreen) {
+              this.state.hasReachedConfirmScreen = true;
+              this.saveState();
+            }
+            this.renderMediaGallery();
+            this.renderPdfCard();
+            this.updateConfirmSubmitScreen();
+            break;
+
+          case 'screen-finalappreciation':
+            document.getElementById('final-journey-id').textContent = this.state.journeyId;
+            this.state.isJourneyComplete = true;
+            this.saveState();
+            break;
+        }
+      }
+
+      updateContinueButton(currentScreenId, nextScreenId, sectionName) {
+        const screenElement = document.getElementById(currentScreenId);
+        if (!screenElement) return;
+
+        // Scoped to the bottom nav row specifically — some screens (like
+        // the PDF stage) have more than one .btn-primary on the page, and
+        // this must only ever touch the page-level Continue button, never
+        // an in-card action button like "Download PDF Brief".
+        const primaryButton = screenElement.querySelector(".button-group .btn-primary");
+        if (!primaryButton) return;
+
+        if (this.state.returnToReviewScreen) {
+          primaryButton.textContent = `Confirm ${sectionName} & Return`;
+          primaryButton.onclick = () => {
+            this.goToScreen(this.state.returnToReviewScreen);
+          };
+        } else {
+          primaryButton.textContent = "Continue";
+          primaryButton.onclick = () => {
+            this.goToScreen(nextScreenId);
+          };
+        }
+      }
+
+      updateQuestionScreen() {
+        const question = QUESTIONS[this.currentQuestionIndex];
+        if (!question) return;
+
+        const counterEl = document.getElementById('question-counter');
+        const progressEl = document.getElementById('question-progress');
+        const textEl = document.getElementById('question-text');
+        const answerEl = document.getElementById('question-answer');
+        const helperEl = document.getElementById('question-helper');
+        const prevEl = document.getElementById('prev-btn');
+
+        if (prevEl) {
+          prevEl.disabled = this.currentQuestionIndex === 0;
+        }
+        if (counterEl) {
+          counterEl.textContent = `${this.currentQuestionIndex + 1} of ${QUESTIONS.length}`;
+        }
+        if (progressEl) {
+          const percent = ((this.currentQuestionIndex + 1) / QUESTIONS.length) * 100;
+          progressEl.style.width = `${percent}%`;
+        }
+        if (textEl) {
+          textEl.textContent = question.question;
+        }
+        if (answerEl) {
+          answerEl.placeholder = question.placeholder || 'Your answer...';
+          answerEl.value = this.state[question.id] || '';
+        }
+        if (helperEl) {
+          helperEl.textContent = question.helperText || '';
+        }
+      }
+
+      updateQuestionContinueButton() {
+        const screenElement = document.getElementById("screen-questions");
+        if (!screenElement) return;
+
+        const nextButton = document.getElementById("next-btn");
+        if (!nextButton) return;
+
+        if (this.state.returnToReviewScreen) {
+          nextButton.textContent = `Confirm Answers & Return`;
+          nextButton.onclick = () => {
+            if (!this.state[this.currentQuestionId]?.trim()) {
+              alert("Please answer the question before continuing");
+              return;
+            }
+            this.goToScreen(this.state.returnToReviewScreen);
+          };
+        } else {
+          nextButton.textContent = this.currentQuestionIndex === QUESTIONS.length - 1 ? "Continue to Colors & Music" : "Next Question";
+          nextButton.onclick = () => {
+            this.nextQuestion();
+          };
+        }
+      }
+
+      escapeHtml(value) {
+        const str = value === null || value === undefined ? '' : String(value);
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      updateReviewScreen() {
+        const container = document.getElementById('review-sections');
+        const esc = (v) => this.escapeHtml(v);
+        container.innerHTML = `
+          <div class="collapsible open">
+            <button class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+              <span>Identity & Focus</span>
+              <span class="collapsible-icon">▼</span>
+            </button>
+            <div class="collapsible-content">
+              <div class="collapsible-body">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                  <div class="review-item">
+                    <p class="review-label">Your Name</p>
+                    <p class="review-value">${esc(this.state.clientName) || '—'}</p>
+                  </div>
+                  <div class="review-item">
+                    <p class="review-label">Their Name</p>
+                    <p class="review-value">${esc(this.state.birthdayPersonName) || '—'}</p>
+                  </div>
+                </div>
+                <div class="review-item">
+                  <p class="review-label">Your Email</p>
+                  <p class="review-value">${esc(this.state.clientEmail) || '—'}</p>
+                  <button class="btn-edit btn-edit-inline" onclick="app.goToScreen('screen-email', { returnToReview: true })">✎ Edit</button>
+                </div>
+                <button class="btn-edit" onclick="app.goToScreen('screen-client-name', { returnToReview: true })">✎ Edit Identity</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible open">
+            <button class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+              <span>The Relationship Story</span>
+              <span class="collapsible-icon">▼</span>
+            </button>
+            <div class="collapsible-content">
+              <div class="collapsible-body">
+                <div class="review-item">
+                  <p class="review-value">${esc(this.state.relationshipStory) || '—'}</p>
+                </div>
+                <button class="btn-edit" onclick="app.goToScreen('screen-story', { returnToReview: true })">✎ Edit Story</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible open">
+            <button class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+              <span>Emotional Essence</span>
+              <span class="collapsible-icon">▼</span>
+            </button>
+            <div class="collapsible-content">
+              <div class="collapsible-body">
+                ${QUESTIONS.map((q, i) => `
+                  <div class="review-item">
+                    <p class="review-label">${esc(q.question)}</p>
+                    <p class="review-value">${esc(this.state[q.id]) || '—'}</p>
+                    <button class="btn-edit btn-edit-inline" onclick="app.goToScreen('screen-questions', { returnToReview: true, questionIndex: ${i} })">✎ Edit</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible open">
+            <button class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+              <span>Aesthetic Preferences</span>
+              <span class="collapsible-icon">▼</span>
+            </button>
+            <div class="collapsible-content">
+              <div class="collapsible-body">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                  <div class="review-item">
+                    <p class="review-label">Exhibition Color</p>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                      <div style="width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border); background-color: ${esc(this.state.selectedColor || '#d4b07a')};"></div>
+                      <p class="review-value">${esc(this.state.selectedColor) || 'Default Gold'}</p>
+                    </div>
+                  </div>
+                  <div class="review-item">
+                    <p class="review-label">Favourite Song 1</p>
+                    <p class="review-value">${esc(this.state.songOne) || '—'}${this.state.artistOne ? ` — ${esc(this.state.artistOne)}` : ''}</p>
+                  </div>
+                  <div class="review-item">
+                    <p class="review-label">Favourite Song 2</p>
+                    <p class="review-value">${esc(this.state.songTwo) || '—'}${this.state.artistTwo ? ` — ${esc(this.state.artistTwo)}` : ''}</p>
+                  </div>
+                </div>
+                <button class="btn-edit" onclick="app.goToScreen('screen-color-music', { returnToReview: true })">✎ Edit Aesthetics</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Initialize the application
+    const app = new JourneyApp();
+  </script>
+</body>
+</html>
